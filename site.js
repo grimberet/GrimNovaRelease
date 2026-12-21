@@ -24,6 +24,16 @@ const ships = [
 const angles = ['front', 'top', 'rear'];
 const perspectives = ['seen from the bow', 'seen from above', 'seen from the stern'];
 const clips = {
+  crossfire: ['Crossfire', 'Gameplay preview · v0.8.1 · Build 11', [
+    [0, 'Battery line'], [6.9, 'Kite’s distress call'], [17.85, 'Finch under fire'],
+    [28.95, 'Warden’s railgun'], [38.75, 'Command bridge'], [42.49, 'Flight hangar'],
+    [51.45, 'Engineering']
+  ]],
+  'night-watch': ['Night Watch', 'Crew and maintenance · v0.7.0', [
+    [0, 'Departure'], [7.8, 'Flight line'], [21.65, 'Command bridge'], [24.4, 'Tactical · Vale'],
+    [27.85, 'Engineering · Pike'], [30.4, 'Air group · Ross'], [33.1, 'Hangar'],
+    [37.55, 'Aircraft log'], [43.75, 'Damage control']
+  ]],
   vesper: ['The Vesper Run', 'Judgement breaks a relay, outruns the patrol and delivers 48 crates of medicine.'],
   blockade: ['Meet the blockade fleet', 'Nine hostile classes guard the route, from the fast Shrike to the Warden and its moving field.'],
   deck: ['Aboard Judgement', 'Set targets, route power and assign a flight wing. Silent footage from Android v0.5.0.']
@@ -68,7 +78,7 @@ listen(document, 'toggle', updateNav);
 updateNav();
 
 const player = $('#player');
-const video = $('video');
+const video = $('#player video');
 const ambience = $('#ambience');
 const sound = $('.sound');
 const sample = $('#weapon');
@@ -100,6 +110,7 @@ function stopEffect() {
 listen(effect, 'ended', stopEffect);
 listen(document, 'visibilitychange', () => {
   if (document.hidden) {
+    burst.pause();
     stopEffect();
     video.pause();
   }
@@ -242,27 +253,115 @@ listen(sample, 'click', () => {
   });
 });
 
-function openClip(key) {
-  stopEffect();
-  ambience.pause();
-  player.classList.toggle('tall', key === 'deck');
-  $('#clip-name').textContent = clips[key][0];
-  $('#clip-info').textContent = clips[key][1];
-  const version = key === 'vesper' ? '?v=3' : '';
-  video.poster = key + '.webp' + (key === 'deck' ? '' : '?v=3');
-  video.src = key + '.mp4' + version;
-  player.showModal();
+const jump = $('#jump');
+const burst = $('#burst');
+let cueList;
+let startingAt = 0;
+let buffering;
+let localMovie;
+function selectScene() {
+  if (!cueList || !player.open || video.seeking || startingAt) return;
+  let active = 0;
+  while (active + 1 < cueList.length && video.currentTime >= cueList[active + 1][0]) active++;
+  if (jump.selectedIndex !== active) jump.selectedIndex = active;
+}
+function fileLink() {
+  if (!player.open || !video.dataset.file) return;
+  const link = document.createElement('a');
+  link.href = video.dataset.file;
+  link.textContent = 'Open video file';
+  $('#clip-info').replaceChildren(link);
+}
+function playClip() {
+  if (buffering) return;
   video.play().catch(error => {
-    if (error.name === 'NotSupportedError') {
-      const link = document.createElement('a');
-      link.href = video.src;
-      link.textContent = 'Open video file';
-      link.style.textDecoration = 'underline';
-      $('#clip-info').replaceChildren(link);
-    }
+    // The controls remain available if a browser requires another tap.
+    if (error.name === 'NotSupportedError') fileLink();
   });
 }
-$$('[data-clip]').forEach(button => listen(button, 'click', () => openClip(button.dataset.clip)));
+// When a server ignores byte ranges the browser can report a zero-length
+// seekable range. Buffer only the recording the visitor asked to jump into.
+async function bufferRecording() {
+  const request = new AbortController();
+  buffering = request;
+  video.pause();
+  // Release the initial stream before requesting the complete file.
+  video.removeAttribute('src');
+  video.load();
+  player.setAttribute('aria-busy', 'true');
+  const info = $('#clip-info');
+  const previous = info.textContent;
+  info.textContent = 'Loading scene…';
+  try {
+    const response = await fetch(video.dataset.file, {signal: request.signal});
+    if (!response.ok) throw new Error('Video unavailable');
+    const data = await response.blob();
+    if (request.signal.aborted || !player.open) return;
+    localMovie = URL.createObjectURL(data);
+    video.src = localMovie;
+    info.textContent = previous;
+    buffering = null;
+    playClip();
+  } catch (error) {
+    if (request.signal.aborted) return;
+    startingAt = 0;
+    buffering = null;
+    fileLink();
+  } finally {
+    if (!request.signal.aborted) player.removeAttribute('aria-busy');
+  }
+}
+function seekClip(time) {
+  startingAt = time;
+  if (!video.readyState || buffering) return;
+  const ranges = video.seekable;
+  if (!localMovie && time && ranges.length && ranges.end(ranges.length - 1) === 0) {
+    bufferRecording();
+    return;
+  }
+  video.currentTime = time;
+  startingAt = 0;
+}
+function openClip(key, cue = 0) {
+  stopEffect();
+  burst.pause();
+  burst.classList.remove('playing');
+  ambience.pause();
+  const [name, info, scenes] = clips[key];
+  cueList = scenes;
+  startingAt = scenes?.[cue]?.[0] || 0;
+  player.classList.toggle('tall', !!scenes || key === 'deck');
+  player.classList.toggle('chaptered', !!scenes);
+  $('#clip-name').textContent = name;
+  $('#clip-info').textContent = info;
+  $('.scrub').hidden = !scenes;
+  jump.replaceChildren();
+  if (scenes) {
+    scenes.forEach(([time, title], i) => {
+      const stamp = '00:' + String(Math.round(time)).padStart(2, '0');
+      jump.add(new Option(stamp + '   ' + title, String(i)));
+    });
+    jump.selectedIndex = cue;
+  }
+  video.poster = key + '.webp' + (['vesper','blockade'].includes(key) ? '?v=3' : '');
+  video.dataset.file = key + '.mp4' + (key === 'vesper' ? '?v=3' : '');
+  video.src = video.dataset.file;
+  player.showModal();
+  playClip();
+}
+listen(video, 'loadedmetadata', () => {
+  if (startingAt) seekClip(startingAt);
+});
+listen(video, 'error', fileLink);
+listen(video, 'timeupdate', selectScene);
+listen(jump, 'change', () => {
+  seekClip(cueList[jump.selectedIndex][0]);
+  playClip();
+});
+$$('[data-clip]').forEach(button => {
+  button.setAttribute('aria-haspopup', 'dialog');
+  listen(button, 'click', () => openClip(button.dataset.clip, Number(button.dataset.cue || 0)));
+});
 listen($('#player button'), 'click', () => player.close());
 listen(player, 'click', event => {
   const box = player.getBoundingClientRect();
@@ -270,9 +369,16 @@ listen(player, 'click', event => {
       event.clientY < box.top || event.clientY > box.bottom) player.close();
 });
 listen(player, 'close', () => {
+  buffering?.abort();
+  buffering = null;
+  player.removeAttribute('aria-busy');
+  startingAt = 0;
+  cueList = null;
   video.pause();
   video.removeAttribute('src');
   video.load();
+  if (localMovie) URL.revokeObjectURL(localMovie);
+  localMovie = null;
   setSound(ambientEnabled);
 });
 
@@ -347,6 +453,70 @@ function bindCarousel(element, prev, next, turn) {
   listen(element, 'touchcancel', () => { start = null; });
 }
 bindCarousel(hero, '.prev', '.next', changeWatch);
+
+// Reproduce the trade-offs shown in the Night Watch officer screens locally.
+const officers = {
+  ross: {
+    name: 'Cmdr. Imani Ross', job: 'Air group', system: 'Sortie tempo',
+    quote: 'A-12 is grounded. I’ve pulled the pins. We can pay the yard or use our own shop once we’re under way. Your call.',
+    orders: [
+      ['Turn them around fast', 'Rearming takes 20% less time. Each flight adds 8 extra wear.'],
+      ['Give the shop more hands', 'Maintenance takes 35% less time. Rearming takes 15% longer.'],
+      ['Keep the regular rotation', 'Standard rearm and maintenance times.']
+    ]
+  },
+  vale: {
+    name: 'Lt. Sera Vale', job: 'Tactical', system: 'Capacitor draw',
+    quote: 'The clinic sent back a list of names. Every one of them made it to morning. I keep it under the gun plot.',
+    orders: [
+      ['Charge the rail first', 'Railgun reloads take 15% less time. Pulse takes 26 seconds.'],
+      ['Keep Pulse ready', 'Pulse takes 16 seconds. Railgun reloads take 15% longer.'],
+      ['Keep the standard cycle', 'Standard railgun reload. Pulse takes 21 seconds.']
+    ]
+  },
+  pike: {
+    name: 'Chief Oren Pike', job: 'Engineering', system: 'Stores allocation',
+    quote: 'Come down to the yard when you can. Worst hit was here. Hull. The full job will run 946 credits.',
+    orders: [
+      ['Wind extra shield coils', 'Gain 18 shield points. Give up two repair kits.'],
+      ['Pack the repair lockers', 'Carry two more repair kits. Lose 12 shield points.'],
+      ['Leave stores as they are', 'Keep the reactor and repair bay settings.']
+    ]
+  }
+};
+const roster = $$('.roster button');
+const orders = $$('.orders button');
+const currentOrders = {ross: 2, vale: 2, pike: 2};
+let onDuty = 'ross';
+function giveOrder(index) {
+  currentOrders[onDuty] = index;
+  orders.forEach((button, i) => pressed(button, i === index));
+  $('#result').textContent = officers[onDuty].orders[index][1];
+}
+function showOfficer(key) {
+  onDuty = key;
+  const member = officers[key];
+  roster.forEach(button => pressed(button, button.dataset.officer === key));
+  $('#speaker').textContent = member.name + '  /  ' + member.job;
+  $('#message').textContent = '“' + member.quote + '”';
+  $('#sys-name').textContent = member.system;
+  $('#order-film').dataset.cue = {vale: 3, pike: 4, ross: 5}[key];
+  $('#order-film span').textContent = 'See ' + member.name.split(' ').pop() + '’s orders in game';
+  orders.forEach((button, i) => { button.textContent = member.orders[i][0]; });
+  giveOrder(currentOrders[key]);
+}
+roster.forEach(button => listen(button, 'click', () => showOfficer(button.dataset.officer)));
+orders.forEach((button, i) => listen(button, 'click', () => {
+  giveOrder(i);
+  const result = $('#result');
+  if (result.getBoundingClientRect().bottom > innerHeight - 16) {
+    result.scrollIntoView({block: 'nearest'});
+  }
+}));
+listen($('.byline'), 'click', () => {
+  const active = posters.findIndex(img => img.classList.contains('active'));
+  showOfficer(['ross', 'vale', 'pike'][active]);
+});
 
 const panorama = $('#panorama');
 function displayArt() {
@@ -439,4 +609,26 @@ if (ctx && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
   [panorama, player].forEach(item => dialogs.observe(item, {attributes: true, attributeFilter: ['open']}));
   listen(document, 'visibilitychange', refreshEffects);
   listen(reduceMotion, 'change', refreshEffects);
+}
+
+// A single short, silent glimpse of combat. Full recordings are opt-in.
+if (!reduceMotion.matches && !navigator.connection?.saveData && 'IntersectionObserver' in window) {
+  const glance = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting || document.hidden || player.open || reduceMotion.matches) {
+      burst.pause();
+      return;
+    }
+    if (!burst.hasAttribute('src')) burst.src = 'burst.mp4';
+    if (!burst.ended) burst.play().catch(() => {});
+  });
+  listen(burst, 'playing', () => burst.classList.add('playing'));
+  function hideBurst() {
+    glance.disconnect();
+    burst.classList.remove('playing');
+    burst.pause();
+  }
+  listen(burst, 'ended', hideBurst);
+  listen(burst, 'error', hideBurst);
+  listen(reduceMotion, 'change', hideBurst);
+  glance.observe(burst);
 }

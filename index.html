@@ -3,27 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Grim Nova — Android Playtest | The Vesper Run</title>
-  <meta name="description" content="Command Judgement, a rebel supercarrier carrying medicine through five blockades. Watch the Vesper Run and download the offline, single-player Android playtest.">
+  <title>Grim Nova — Crossfire Gameplay &amp; Android Playtest</title>
+  <meta name="description" content="Fight through five blockades in a rebel supercarrier. Watch Crossfire, try the crew’s standing orders and download the free Android playtest.">
   <meta name="theme-color" content="#0b0908">
-  <meta property="og:title" content="Grim Nova — The Vesper Run">
-  <meta property="og:description" content="Vesper is rationing medicine. Command a rebel supercarrier through five blockades to get the next shipment in.">
+  <meta property="og:title" content="Grim Nova — Crossfire Gameplay">
+  <meta property="og:description" content="Watch the battle for Vesper, try the crew’s standing orders and take command of Judgement in the Android playtest.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://grimnova.com/">
-  <meta property="og:image" content="https://grimnova.com/vesper-run.jpg?v=3">
+  <meta property="og:image" content="https://grimnova.com/vesper-run.jpg?v=4">
   <meta property="og:image:alt" content="A fighter breaks away from a burning wreck beneath the mirrored visor of Commander Ross.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="nova.svg?v=3">
+  <link rel="icon" type="image/svg+xml" href="nova.svg?v=4">
   <link rel="canonical" href="https://grimnova.com/">
   <link rel="preload" as="image" href="ross.webp">
   <link rel="preload" as="font" href="SpaceGrotesk_400Regular.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="SpaceGrotesk_700Bold.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="DMMono_400Regular.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="BarlowCondensed_700Bold.woff" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="site.css?v=3">
-  <script defer src="site.js?v=3"></script>
+  <link rel="stylesheet" href="site.css?v=4">
+  <script defer src="site.js?v=4"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -82,11 +82,11 @@
       <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><i></i><i></i></button>
       <nav id="navigation" aria-label="Main">
         <a href="#overview" aria-current="location">The watch</a>
+        <a href="#media">Gameplay</a>
         <a href="#mission">Mission</a>
+        <a href="#crew">Crew</a>
         <a href="#fleet">Fleet</a>
-        <a href="#media">Footage</a>
         <a href="#android">Download</a>
-        <a href="#faq">FAQ</a>
       </nav>
       <div class="utilities">
         <button class="sound" aria-pressed="false" aria-label="Bridge ambience" title="Toggle bridge ambience">
@@ -106,7 +106,7 @@
       </div>
       <canvas class="cinders" aria-hidden="true"></canvas>
       <div class="wrap hero-main">
-        <div class="eyebrow"><span></span>Tactical space combat</div>
+        <div class="eyebrow"><span></span>Supercarrier combat</div>
         <h1><span class="sr">Grim Nova</span>
           <svg viewBox="-2 -2 436 276" aria-hidden="true">
             <g mask="url(#wear)" fill-rule="evenodd" filter="url(#ink)">
@@ -127,24 +127,56 @@
         </h1>
         <div class="dispatch"><p id="dispatch">Vesper’s wards are down to half doses. Take a rebel supercarrier through five blockades to get the medicine in.</p></div>
         <div class="actions">
-          <a class="btn primary" href="#android"><svg aria-hidden="true"><use href="#arrow"/></svg>Android playtest</a>
-          <button class="trailer" data-clip="vesper">
-            <span class="play-ring"><svg aria-hidden="true"><use href="#play"/></svg></span>
-            <span><span class="watch-label">Watch </span>trailer<small>00:21</small></span>
+          <button class="reel" data-clip="crossfire" aria-haspopup="dialog" aria-label="Watch Crossfire gameplay, 57 seconds">
+            <span class="flash" aria-hidden="true">
+              <img src="crossfire.webp" alt="" width="540" height="960">
+              <video id="burst" preload="none" playsinline muted disablepictureinpicture></video>
+              <svg><use href="#play"/></svg>
+            </span>
+            <span>Watch gameplay<small>Crossfire &nbsp; 00:57</small></span>
           </button>
+          <a class="btn primary" href="#android"><svg aria-hidden="true"><use href="#arrow"/></svg>Android playtest</a>
         </div>
-        <div class="release">v0.5.0 <i></i> Offline <i></i> Single player</div>
+        <div class="release">Preview v0.8.1 <i></i> Playtest v0.5.0</div>
       </div>
       <div class="hero-foot wrap">
-        <a href="#mission" class="scroll"><svg aria-hidden="true"><use href="#arrow"/></svg>Mission briefing</a>
+        <a href="#media" class="scroll"><svg aria-hidden="true"><use href="#arrow"/></svg>Flight recorder</a>
         <div class="slider" role="group" aria-label="Meet the watch">
           <div class="slide-info" aria-atomic="true" aria-live="polite">
             <span class="counter"><b>01</b> / 03</span>
-            <span class="byline"><span id="featured">Cmdr. Imani Ross</span><span id="station">Air group</span></span>
+            <a class="byline" href="#crew"><span id="featured">Cmdr. Imani Ross</span><span id="station">Air group</span></a>
           </div>
           <div class="slide-buttons">
             <button class="square prev" aria-label="Previous officer"><svg aria-hidden="true"><use href="#left"/></svg></button>
             <button class="square next" aria-label="Next officer"><svg class="flip" aria-hidden="true"><use href="#left"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="media" class="section" aria-labelledby="recording">
+      <img class="window" src="kite.webp" alt="Two crew members watch a transport burning outside the observation gallery." loading="lazy" width="1860" height="846">
+      <div class="wrap recorder">
+        <div class="intro">
+          <div class="kicker"><i></i>Gameplay preview &nbsp; / &nbsp; v0.8.1</div>
+          <h2 id="recording">Crossfire</h2>
+          <p>Kite is carrying oxygen for Vesper. You have twelve seconds to get between her and the guns. After the battle, check the bridge for word from the ward.</p>
+        </div>
+        <button class="monitor" data-clip="crossfire" aria-haspopup="dialog" aria-label="Play the full Crossfire gameplay preview, 57 seconds">
+          <span class="feed">
+            <img src="crossfire.webp" alt="Judgement and her fighter wing under fire as Kite calls for help." width="540" height="960" loading="lazy">
+            <span class="play-ring"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          </span>
+          <span class="monitor-foot"><span>Play full recording</span><span>00:57</span></span>
+        </button>
+        <div class="cues">
+          <div class="caption">Jump to a scene</div>
+          <div class="cue-list" role="group" aria-label="Crossfire chapters">
+            <button data-clip="crossfire" data-cue="1"><span>00:07</span>Kite’s distress call<svg aria-hidden="true"><use href="#play"/></svg></button>
+            <button data-clip="crossfire" data-cue="2"><span>00:18</span>Finch under fire<svg aria-hidden="true"><use href="#play"/></svg></button>
+            <button data-clip="crossfire" data-cue="3"><span>00:29</span>Warden’s railgun<svg aria-hidden="true"><use href="#play"/></svg></button>
+            <button data-clip="crossfire" data-cue="4"><span>00:39</span>Command bridge<svg aria-hidden="true"><use href="#play"/></svg></button>
+            <button data-clip="crossfire" data-cue="5"><span>00:42</span>Flight hangar<svg aria-hidden="true"><use href="#play"/></svg></button>
+            <button data-clip="crossfire" data-cue="6"><span>00:51</span>Engineering<svg aria-hidden="true"><use href="#play"/></svg></button>
           </div>
         </div>
       </div>
@@ -194,6 +226,43 @@
           </svg>
           <figcaption><span>Blockade 03</span><span id="route-label">Direct approach</span></figcaption>
         </figure>
+      </div>
+    </section>
+    <section id="crew" class="section" aria-labelledby="orders-title">
+      <div class="wrap">
+        <div class="kicker"><i></i>Interactive preview &nbsp; / &nbsp; Judgement</div>
+        <div class="row crew-heading">
+          <h2 id="orders-title">Standing orders</h2>
+          <button data-clip="night-watch" class="night" aria-haspopup="dialog">
+            <span class="play-ring"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            <span>Night Watch<small>v0.7.0 footage &nbsp; 00:48</small></span>
+          </button>
+        </div>
+        <p>Pick an officer and try an order. See what a faster reload or a stronger shield will cost your crew.</p>
+        <div class="roster" role="group" aria-label="Select an officer">
+          <button data-officer="vale" aria-pressed="false"><span><b>Lt. Sera</b> Vale</span><small>Tactical</small></button>
+          <button data-officer="pike" aria-pressed="false"><span><b>Chief Oren</b> Pike</span><small>Engineering</small></button>
+          <button data-officer="ross" aria-pressed="true"><span><b>Cmdr. Imani</b> Ross</span><small>Air group</small></button>
+        </div>
+        <div class="command">
+          <div class="order-intro" aria-live="polite" aria-atomic="true">
+            <div class="caption" id="speaker">Cmdr. Imani Ross &nbsp; / &nbsp; Air group</div>
+            <blockquote id="message">“A-12 is grounded. I’ve pulled the pins. We can pay the yard or use our own shop once we’re under way. Your call.”</blockquote>
+          </div>
+          <div class="order-options">
+            <div class="caption" id="sys-name">Sortie tempo</div>
+            <div class="orders" role="group" aria-labelledby="sys-name">
+              <button aria-pressed="false">Turn them around fast</button>
+              <button aria-pressed="false">Give the shop more hands</button>
+              <button aria-pressed="true">Keep the regular rotation</button>
+            </div>
+            <p id="result" role="status">Standard rearm and maintenance times.</p>
+          </div>
+        </div>
+        <div class="order-note">
+          <span>Preview only. Your choices stay on this page.</span>
+          <button id="order-film" data-clip="night-watch" data-cue="5"><svg aria-hidden="true"><use href="#play"/></svg><span>See Ross’s orders in game</span></button>
+        </div>
       </div>
     </section>
     <section id="fleet" class="section">
@@ -247,33 +316,13 @@
         </div>
       </div>
     </section>
-    <section id="media" class="section">
-      <div class="wrap">
-        <div class="kicker"><i></i>Flight recorder</div>
-        <h2>Combat footage</h2>
-        <div class="gallery">
-          <button data-clip="vesper">
-            <span class="thumb"><img src="vesper.webp?v=3" alt="" loading="lazy"><svg aria-hidden="true"><use href="#play"/></svg><small>00:21</small></span>
-            <span>The Vesper Run</span><span class="film-type">Combat trailer</span>
-          </button>
-          <button data-clip="blockade">
-            <span class="thumb"><img src="blockade.webp?v=3" alt="" loading="lazy"><svg aria-hidden="true"><use href="#play"/></svg><small>00:28</small></span>
-            <span>Meet the blockade fleet</span><span class="film-type">Enemy encounters</span>
-          </button>
-          <button data-clip="deck">
-            <span class="thumb"><img src="deck.webp" alt="" loading="lazy"><svg aria-hidden="true"><use href="#play"/></svg><small>00:20</small></span>
-            <span>Aboard Judgement</span><span class="film-type">Android v0.5.0 · Silent</span>
-          </button>
-        </div>
-      </div>
-    </section>
     <section id="android" class="section">
       <img class="hangar" src="flight-bay.webp" alt="" width="1942" height="809" loading="lazy">
       <div class="wrap install">
         <div>
-          <div class="kicker"><i></i>Android playtest &nbsp; / &nbsp; v0.5.0</div>
+          <div class="kicker"><i></i>Public Android playtest &nbsp; / &nbsp; v0.5.0</div>
           <h2>Take the helm</h2>
-          <p>Command Judgement in portrait on a 64-bit Android device. Start with Gunnery Drill, then set your crew’s orders and fly the Vesper Run.</p>
+          <p>Fly the Vesper Run in portrait on a 64-bit Android device. This offline, single-player build predates the crew and combat updates in Crossfire.</p>
         </div>
         <div class="handoff">
           <a class="qr" href="https://github.com/grimberet/GrimNovaRelease/releases/tag/v0.5.0" aria-label="Open the Android release on GitHub"><img alt="" src="playtest.svg" loading="lazy" width="135" height="135">Scan for GitHub release</a>
@@ -288,14 +337,31 @@
           <p><strong>Returning pilots</strong> &nbsp; Choose Update to keep your pilot record.</p>
         </div>
       </div>
+      <details class="wrap archive">
+        <summary>Earlier gameplay footage</summary>
+        <div class="gallery">
+          <button data-clip="deck">
+            <span class="thumb"><img src="deck.webp" alt="" loading="lazy"><svg aria-hidden="true"><use href="#play"/></svg><small>00:20</small></span>
+            <span>Aboard Judgement</span><span class="film-type">Public playtest · v0.5.0 · Silent</span>
+          </button>
+          <button data-clip="vesper">
+            <span class="thumb"><img src="vesper.webp?v=3" alt="" loading="lazy"><svg aria-hidden="true"><use href="#play"/></svg><small>00:21</small></span>
+            <span>The Vesper Run</span><span class="film-type">Combat trailer</span>
+          </button>
+          <button data-clip="blockade">
+            <span class="thumb"><img src="blockade.webp?v=3" alt="" loading="lazy"><svg aria-hidden="true"><use href="#play"/></svg><small>00:28</small></span>
+            <span>Meet the blockade fleet</span><span class="film-type">Enemy encounters</span>
+          </button>
+        </div>
+      </details>
     </section>
     <section id="faq" class="section">
       <div class="wrap two">
         <div><div class="kicker"><i></i>FAQ</div><h2>Flight notes</h2></div>
         <div class="questions">
-          <details open><summary>When can I play?</summary><p>The <a href="#android">Android playtest</a> is available now. It includes the five-blockade Vesper Run and the shorter Relief Lane. A full release date hasn’t been announced.</p></details>
+          <details open><summary>Which build can I play?</summary><p>The <a href="#android">v0.5.0 Android playtest</a> includes the five-blockade Vesper Run and the shorter Relief Lane. <a href="#media">Crossfire</a> shows v0.8.1 in development.</p></details>
           <details><summary>Which platforms are in testing?</summary><p>Windows, Linux and Android. The public playtest is for Android. Use the keyboard on desktop. On Android, hold your phone upright and tap the helm controls to turn, accelerate and fire.</p></details>
-          <details><summary>Is this a single-player game?</summary><p>Yes. The current build runs offline and saves your pilot record on the device.</p></details>
+          <details><summary>Is this a single-player game?</summary><p>Yes. The Android playtest runs offline and saves your pilot record on the device.</p></details>
           <details><summary>What carries over between runs?</summary><p>Dock at Vesper to bank your credits. Pay for repairs or upgrade Judgement. The station can cover a repair bill, but you’ll need to repay the debt before buying upgrades.</p></details>
           <details><summary>Can I pilot all three carriers?</summary><p>Judgement flies the current mission. Nemesis and Leviathan are in development. You can inspect all three in the <a href="#fleet">fleet viewer</a>.</p></details>
         </div>
@@ -304,6 +370,7 @@
   </main>
   <footer><div class="wrap">
     <div class="copyright"><svg aria-hidden="true"><use href="#star"/></svg>© 2026 Grim Nova</div>
+    <a href="#faq">FAQ</a>
     <a href="#overview">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </div></footer>
   <dialog id="panorama" aria-labelledby="plate-name">
@@ -321,6 +388,9 @@
   <dialog id="player" class="portrait" aria-labelledby="clip-name">
     <div class="player-head"><h2 id="clip-name">The Vesper Run</h2><button class="square" aria-label="Close video" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
     <video playsinline controls preload="none" aria-labelledby="clip-name" aria-describedby="clip-info"></video>
+    <div class="scrub" hidden>
+      <label for="jump">Scene</label><select id="jump" aria-label="Jump to a scene"></select>
+    </div>
     <p id="clip-info"></p>
   </dialog>
   <audio id="ambience" src="bridge.mp3" preload="none" loop></audio>
