@@ -6,7 +6,7 @@ const listen = (element, name, fn) => element.addEventListener(name, fn);
 const pressed = (element, value) => element.setAttribute('aria-pressed', String(value));
 const ships = [
   {
-    name: 'Judgement', status: 'Precision  /  In playtest',
+    name: 'Judgement', status: 'Precision  /  In Crossfire',
     text: 'A railgun runs the length of the hull. Line up a relay behind an escort and one round can take them both. Cut thrust and let the ship drift while you turn the bow for the next shot.',
     sound: 'rail', cue: 'Hear the spinal gun'
   },

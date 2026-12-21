@@ -59,7 +59,7 @@ nav a[aria-current]:after,nav a:hover:after{transform:scaleX(1)}
 .hero:after{content:'';z-index:-2;background:linear-gradient(90deg,#08070637,transparent 55%),linear-gradient(0deg,#070605ee,transparent 18%)}
 .cinders{z-index:-1}
 .hero-main{padding:calc(var(--head) + 28px) 0 126px}
-.eyebrow,.kicker,.counter,.scroll,.release,#station,figcaption,#role,footer,.film-type,.spin-hint,.qr,#plate-status{font:400 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.13em}
+.eyebrow,.kicker,.counter,.scroll,.release,#station,figcaption,#role,footer,.film-type,.spin-hint,#plate-status{font:400 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.13em}
 .eyebrow,.kicker{color:#fa725c;gap:14px}
 .eyebrow{color:#e3d7c5;letter-spacing:.23em}
 .eyebrow span,.kicker i{width:34px;height:3px;background:var(--red);box-shadow:0 0 9px #cd251225}
@@ -103,7 +103,7 @@ h2,h3{font:700 clamp(49px,5.4vw,96px)/.98 Barlow,Impact,sans-serif;letter-spacin
 h2{margin-top:16px}
 .section p,dialog p{color:var(--ash);max-width:58ch;margin-top:1.1em;text-wrap:pretty}
 #mission{min-height:min(51vw,950px);display:grid;align-items:end;padding-top:clamp(210px,22vw,480px);padding-bottom:clamp(60px,6vw,105px);background:#090807}
-.bay,.hangar,#mission:after,#android:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.bay,.hangar,#mission:after,#archive:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
 .bay{height:min(43vw,835px);object-position:50% 34%;mask-image:linear-gradient(#000 64%,transparent)}
 #mission:after{content:'';z-index:-1;background:linear-gradient(90deg,#090706ee,#0907068f 29%,transparent 46% 65%,#0907068a),linear-gradient(transparent 36%,#090807b3 71%,#090807)}
 #mission .two{grid-template-columns:42% 43%;justify-content:space-between;align-items:end}
@@ -128,7 +128,7 @@ figcaption{padding:16px 5%;justify-content:space-between;border-top:1px solid va
 #route-label{color:#ff806c}
 /* Carrier plans */
 #fleet{background:radial-gradient(ellipse 63% 130% at 25% 26%,#554d442b,transparent),var(--paper)}
-#fleet:before,#android:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:repeating-linear-gradient(-55deg,#ae3828 0 7px,#221717 7px 13px);mask-image:linear-gradient(90deg,#000,transparent 22% 78%,#000)}
+#fleet:before,#archive:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:repeating-linear-gradient(-55deg,#ae3828 0 7px,#221717 7px 13px);mask-image:linear-gradient(90deg,#000,transparent 22% 78%,#000)}
 .row{justify-content:space-between;align-items:end;gap:26px;flex-wrap:wrap}
 .ship-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:8%;align-items:center;margin-top:clamp(40px,5vw,85px)}
 .viewer{min-width:0}
@@ -154,7 +154,7 @@ figcaption{padding:16px 5%;justify-content:space-between;border-top:1px solid va
 h3{font-size:clamp(44px,4.3vw,78px);margin:15px 0}
 .sample{font-size:12px;min-height:44px;gap:13px;text-align:left}
 #in-orbit{margin-top:18px}
-#in-orbit svg,.notes svg{transform:rotate(-45deg)}
+#in-orbit svg{transform:rotate(-45deg)}
 .sample svg{color:var(--warm);width:22px;height:22px}
 .sample[aria-pressed=true] svg{animation:pulse .42s ease-in-out infinite alternate}
 /* Recordings */
@@ -170,23 +170,10 @@ h3{font-size:clamp(44px,4.3vw,78px);margin:15px 0}
 .gallery button:hover img,.gallery button:focus-visible img{transform:scale(1.05);filter:none}
 .gallery button:hover svg{background:var(--red);border-color:var(--red);color:#fff}
 .film-type{display:block;margin-top:9px;font-size:11px;color:#ff8a76}
-/* Android */
-#android{background:#0b0807}
+/* Earlier gameplay footage */
+#archive{background:#0b0807}
 .hangar{filter:grayscale(.75) sepia(.3)}
-#android:after{content:'';z-index:-1;background:linear-gradient(90deg,#060404f9 2%,#0a0605cc 36%,#0c040332 50%,#0b0705bd 69%,#070505e8),linear-gradient(transparent 70%,#080706a6)}
-.install{display:grid;grid-template-columns:41% auto;justify-content:space-between;align-items:center;column-gap:12%}
-.install strong{color:var(--bone)}
-.install p{color:#d8d1c8;text-shadow:0 1px 3px #000}
-.handoff{grid-area:1/2/3/3;display:flex;align-items:center;gap:clamp(18px,2vw,40px)}
-.qr{display:grid;justify-items:center;gap:12px;font-size:10px;letter-spacing:.04em}
-.qr:hover{color:white}
-.download{text-align:center;min-width:260px}
-.download .btn{width:100%}
-.download p,.notes{font:400 12px/1.5 var(--mono);letter-spacing:.035em}
-.download p{white-space:nowrap;margin-block:18px 6px}
-.notes{display:inline-flex;align-items:center;gap:8px;color:#ff886e;text-decoration:underline;text-underline-offset:4px}
-.notes svg{width:16px;height:16px}
-.notes:hover{color:white}
+#archive:after{content:'';z-index:-1;background:linear-gradient(90deg,#060404f9 2%,#0a0605cc 36%,#0c040332 50%,#0b0705bd 69%,#070505e8),linear-gradient(transparent 70%,#080706a6)}
 #faq .two{grid-template-columns:.65fr 1.35fr;align-items:start;gap:6%}
 .questions{border-top:1px solid var(--line)}
 details{border-bottom:1px solid var(--line)}
@@ -239,8 +226,6 @@ dialog p{max-width:100%;font-size:15px;margin:0;padding:15px 18px}
   .angles button{font-size:11px}
   .section p{font-size:16px}
   .chart-labels{font-size:17px}
-  .download p{font-size:12px}
-  .qr{display:none}
 }
 @media(max-width:900px){
   :root{--head:65px;--pad:6vw}
@@ -267,9 +252,7 @@ dialog p{max-width:100%;font-size:15px;margin:0;padding:15px 18px}
   .bay{height:56vw}
   #mission:after{background:linear-gradient(#0b080700 22%,#09080740 35%,#090807 62%)}
   #tactic{min-height:0}
-  .install{grid-template-columns:1fr}
-  .handoff{grid-area:auto;margin-block:28px 6px}
-  #android:after{background:linear-gradient(105deg,#060404ee,#0b0807ab)}
+  #archive:after{background:linear-gradient(105deg,#060404ee,#0b0807ab)}
   .hero{min-height:max(525px,100svh)}
   .hero-main{padding:calc(var(--head) + 22px) 0 100px}
   .hero-main p{font-size:16px;max-width:40vw}
@@ -338,8 +321,6 @@ dialog p{max-width:100%;font-size:15px;margin:0;padding:15px 18px}
   footer .wrap{padding-block:23px}
   footer a,.copyright{gap:7px}
   .plate-foot,.player-head{padding:9px 12px}
-  .download{min-width:0;width:100%}
-  .download p,.notes{font-size:11px}
 }
 @media(max-width:480px){
   .hero-main p{max-width:24em;font-size:16px}
@@ -351,7 +332,6 @@ dialog p{max-width:100%;font-size:15px;margin:0;padding:15px 18px}
   .release{font-size:10px;gap:9px}
   .hero-foot{bottom:21px}
   .byline{font-size:13px}
-  .download .btn{font-size:14px}
   .hero-main{padding-bottom:98px}
 }
 @media(max-width:370px){
@@ -365,7 +345,7 @@ dialog p{max-width:100%;font-size:15px;margin:0;padding:15px 18px}
   .play-ring{width:36px;height:36px}
   .player-head{padding:6px 12px}
   dialog p{padding:10px;font-size:14px}
-  #android{padding-block:38px}
+  #archive{padding-block:38px}
 }
 @media(max-width:560px) and (max-height:755px){
   .hero{--art-h:clamp(69vw,48svh,88vw)}
@@ -402,11 +382,7 @@ dialog p{max-width:100%;font-size:15px;margin:0;padding:15px 18px}
   #player video{width:auto;min-width:180px;max-width:90vw;margin:auto}
   #player p{display:none}
   #panorama{width:min(94vw,135dvh)}
-  #android{padding-block:32px}
-  .install{grid-template-columns:1fr 260px;gap:0 5%}
-  .handoff{grid-area:1/2/2/3;margin:0}
-  .instructions{grid-column:1/-1}
-  .install h2{font-size:40px}
+  #archive{padding-block:32px}
 }
 
 @media(min-width:561px) and (max-height:375px){
@@ -525,10 +501,6 @@ blockquote{margin:0;font-weight:700;font-size:clamp(23px,2vw,36px);line-height:1
 .order-note{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;font-size:11px;letter-spacing:.06em;color:#c8bba9;padding-top:12px;border-top:1px solid var(--line);margin-top:25px}
 #order-film{display:flex;align-items:center;min-height:44px;gap:9px;font:700 12px/1.3 Space,Arial,sans-serif;letter-spacing:.055em;text-transform:uppercase;color:#ff8b72}
 #order-film:hover{color:white}
-.archive{margin-top:42px}
-.archive summary{border-block:1px solid var(--line);font-size:17px}
-.archive summary:after{color:#fb7357}
-.archive .gallery{margin-top:24px}
 #clip-info a{color:#ff8b70;text-decoration:underline}
 #player.chaptered{width:min(95vw,calc(53dvh - 77px),540px);min-width:min(300px,95vw)}
 #player.chaptered video{aspect-ratio:9/16;max-height:calc(95dvh - 166px)}
@@ -602,8 +574,6 @@ blockquote{margin:0;font-weight:700;font-size:clamp(23px,2vw,36px);line-height:1
   .roster b{display:none}
   .roster small{font-size:10px;letter-spacing:.035em;margin-top:6px}
   #crew .kicker{font-size:10px;letter-spacing:.055em;gap:8px}
-  .archive{margin-top:30px}
-  .archive summary{padding-block:18px;font-size:16px}
 }
 @media(max-width:440px){
   .actions{display:grid;grid-template-columns:1.15fr 1fr;gap:10px}

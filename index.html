@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Grim Nova — Crossfire Gameplay &amp; Android Playtest</title>
-  <meta name="description" content="Fight through five blockades in a rebel supercarrier. Watch Crossfire, try the crew’s standing orders and download the free Android playtest.">
+  <title>Grim Nova — Crossfire Gameplay &amp; Rebel Fleet</title>
+  <meta name="description" content="Fight through five blockades in a rebel supercarrier. Watch Crossfire, try the crew’s standing orders and explore the fleet.">
   <meta name="theme-color" content="#0b0908">
   <meta property="og:title" content="Grim Nova — Crossfire Gameplay">
-  <meta property="og:description" content="Watch the battle for Vesper, try the crew’s standing orders and take command of Judgement in the Android playtest.">
+  <meta property="og:description" content="Watch the battle for Vesper, try the crew’s standing orders and inspect all three rebel supercarriers.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://grimnova.com/">
   <meta property="og:image" content="https://grimnova.com/vesper-run.jpg?v=4">
@@ -22,8 +22,8 @@
   <link rel="preload" as="font" href="SpaceGrotesk_700Bold.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="DMMono_400Regular.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="BarlowCondensed_700Bold.woff" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="site.css?v=4">
-  <script defer src="site.js?v=4"></script>
+  <link rel="stylesheet" href="site.css?v=5">
+  <script defer src="site.js?v=5"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -86,7 +86,7 @@
         <a href="#mission">Mission</a>
         <a href="#crew">Crew</a>
         <a href="#fleet">Fleet</a>
-        <a href="#android">Download</a>
+        <a href="#archive">Archive</a>
       </nav>
       <div class="utilities">
         <button class="sound" aria-pressed="false" aria-label="Bridge ambience" title="Toggle bridge ambience">
@@ -135,9 +135,9 @@
             </span>
             <span>Watch gameplay<small>Crossfire &nbsp; 00:57</small></span>
           </button>
-          <a class="btn primary" href="#android"><svg aria-hidden="true"><use href="#arrow"/></svg>Android playtest</a>
+          <a class="btn primary" href="#fleet"><svg aria-hidden="true"><use href="#arrow"/></svg>Explore fleet</a>
         </div>
-        <div class="release">Preview v0.8.1 <i></i> Playtest v0.5.0</div>
+        <div class="release">Gameplay preview <i></i> v0.8.1</div>
       </div>
       <div class="hero-foot wrap">
         <a href="#media" class="scroll"><svg aria-hidden="true"><use href="#arrow"/></svg>Flight recorder</a>
@@ -304,7 +304,7 @@
           </div>
           <div class="spec">
             <div aria-live="polite" aria-atomic="true">
-              <span id="role">Precision &nbsp; / &nbsp; In playtest</span>
+              <span id="role">Precision &nbsp; / &nbsp; In Crossfire</span>
               <h3 id="ship-name">Judgement</h3>
               <p id="description">A railgun runs the length of the hull. Line up a relay behind an escort and one round can take them both. Cut thrust and let the ship drift while you turn the bow for the next shot.</p>
             </div>
@@ -316,33 +316,15 @@
         </div>
       </div>
     </section>
-    <section id="android" class="section">
+    <section id="archive" class="section" aria-labelledby="archive-title">
       <img class="hangar" src="flight-bay.webp" alt="" width="1942" height="809" loading="lazy">
-      <div class="wrap install">
-        <div>
-          <div class="kicker"><i></i>Public Android playtest &nbsp; / &nbsp; v0.5.0</div>
-          <h2>Take the helm</h2>
-          <p>Fly the Vesper Run in portrait on a 64-bit Android device. This offline, single-player build predates the crew and combat updates in Crossfire.</p>
-        </div>
-        <div class="handoff">
-          <a class="qr" href="https://github.com/grimberet/GrimNovaRelease/releases/tag/v0.5.0" aria-label="Open the Android release on GitHub"><img alt="" src="playtest.svg" loading="lazy" width="135" height="135">Scan for GitHub release</a>
-          <div class="download">
-            <a class="btn primary" href="https://github.com/grimberet/GrimNovaRelease/releases/download/v0.5.0/GrimNova_0.5.0_7.apk">Download APK<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <p>Build 7 / 52 MiB / Android 7.0+</p>
-            <a class="notes" href="https://github.com/grimberet/GrimNovaRelease/releases/tag/v0.5.0">Release notes &amp; checksum<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-        </div>
-        <div class="instructions">
-          <p><strong>First flight</strong> &nbsp; Open the downloaded APK and choose Install. If prompted, give your browser permission to install the APK.</p>
-          <p><strong>Returning pilots</strong> &nbsp; Choose Update to keep your pilot record.</p>
-        </div>
-      </div>
-      <details class="wrap archive">
-        <summary>Earlier gameplay footage</summary>
+      <div class="wrap">
+        <div class="kicker"><i></i>Flight archive</div>
+        <h2 id="archive-title">Earlier footage</h2>
         <div class="gallery">
           <button data-clip="deck">
             <span class="thumb"><img src="deck.webp" alt="" loading="lazy"><svg aria-hidden="true"><use href="#play"/></svg><small>00:20</small></span>
-            <span>Aboard Judgement</span><span class="film-type">Public playtest · v0.5.0 · Silent</span>
+            <span>Aboard Judgement</span><span class="film-type">v0.5.0 · Silent</span>
           </button>
           <button data-clip="vesper">
             <span class="thumb"><img src="vesper.webp?v=3" alt="" loading="lazy"><svg aria-hidden="true"><use href="#play"/></svg><small>00:21</small></span>
@@ -353,15 +335,15 @@
             <span>Meet the blockade fleet</span><span class="film-type">Enemy encounters</span>
           </button>
         </div>
-      </details>
+      </div>
     </section>
     <section id="faq" class="section">
       <div class="wrap two">
         <div><div class="kicker"><i></i>FAQ</div><h2>Flight notes</h2></div>
         <div class="questions">
-          <details open><summary>Which build can I play?</summary><p>The <a href="#android">v0.5.0 Android playtest</a> includes the five-blockade Vesper Run and the shorter Relief Lane. <a href="#media">Crossfire</a> shows v0.8.1 in development.</p></details>
-          <details><summary>Which platforms are in testing?</summary><p>Windows, Linux and Android. The public playtest is for Android. Use the keyboard on desktop. On Android, hold your phone upright and tap the helm controls to turn, accelerate and fire.</p></details>
-          <details><summary>Is this a single-player game?</summary><p>Yes. The Android playtest runs offline and saves your pilot record on the device.</p></details>
+          <details open><summary>Can I play Grim Nova?</summary><p>The public playtest is closed. You can <a href="#media">watch Crossfire</a> and <a href="#crew">try the crew’s standing orders</a> here in your browser.</p></details>
+          <details><summary>Which platforms are in testing?</summary><p>Development builds are being tested on Windows, Linux and Android.</p></details>
+          <details><summary>Is this a single-player game?</summary><p>Yes. Grim Nova runs offline and saves your pilot record on the device.</p></details>
           <details><summary>What carries over between runs?</summary><p>Dock at Vesper to bank your credits. Pay for repairs or upgrade Judgement. The station can cover a repair bill, but you’ll need to repay the debt before buying upgrades.</p></details>
           <details><summary>Can I pilot all three carriers?</summary><p>Judgement flies the current mission. Nemesis and Leviathan are in development. You can inspect all three in the <a href="#fleet">fleet viewer</a>.</p></details>
         </div>
@@ -381,7 +363,7 @@
       <img class="orbit" data-src="leviathan-orbit.webp" alt="Leviathan firing its broadside over a planet">
     </div>
     <div class="plate-foot"><button class="square plate-prev" aria-label="Previous carrier"><svg aria-hidden="true"><use href="#left"/></svg></button>
-      <span id="plate-status">In playtest</span>
+      <span id="plate-status">In Crossfire</span>
       <button class="square plate-next" aria-label="Next carrier"><svg class="flip" aria-hidden="true"><use href="#left"/></svg></button>
     </div>
   </dialog>
