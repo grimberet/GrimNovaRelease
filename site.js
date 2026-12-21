@@ -6,24 +6,33 @@ const listen = (element, name, fn) => element.addEventListener(name, fn);
 const pressed = (element, value) => element.setAttribute('aria-pressed', String(value));
 const ships = [
   {
-    name: 'Judgement', status: 'Precision  /  In Crossfire',
+    name: 'Judgement', status: 'Precision  /  Railgun',
     text: 'A railgun runs the length of the hull. Line up a relay behind an escort and one round can take them both. Cut thrust and let the ship drift while you turn the bow for the next shot.',
     sound: 'rail', cue: 'Hear the spinal gun'
   },
   {
-    name: 'Nemesis', status: 'Swarm  /  In development',
-    text: 'A deep launch channel cuts through the bow. Nemesis trades armor for fighter wings and point defense. Send the fighters out ahead and keep the carrier clear of the crossfire.',
+    name: 'Nemesis', status: 'Swarm  /  Two squadrons',
+    text: 'A deep launch channel cuts through the bow. Nemesis starts with two squadrons and a flight director. Send the fighters out ahead and keep the carrier clear of the crossfire.',
     sound: 'wing_launch', cue: 'Hear a fighter launch'
   },
   {
-    name: 'Leviathan', status: 'Bruiser  /  In development',
-    text: 'Heavy armor buys Leviathan time to turn. Bring the ship alongside a patrol and let the entire broadside fire at once.',
+    name: 'Leviathan', status: 'Bruiser  /  Heavy armor',
+    text: 'Leviathan starts with heavier armor and faster broadside reloads. Bring the ship alongside a patrol and let the entire broadside fire at once.',
     sound: 'broadside', cue: 'Hear the broadside'
   }
 ];
 const angles = ['front', 'top', 'rear'];
 const perspectives = ['seen from the bow', 'seen from above', 'seen from the stern'];
 const clips = {
+  'air-in-the-line': ['Air in the Line', 'Desktop capture · v0.16.0 · Build 22', [
+    [0, 'On the bridge'], [5.6, 'Ross at Flight Ops'], [10.3, 'Three carriers'],
+    [17.45, 'Refitting Bay 02'], [27.75, 'Duval’s shield loop'],
+    [43.6, 'Railgun drill'], [50, 'The Vesper Run']
+  ]],
+  'command-watch': ['Command Watch', 'Desktop capture · v0.15.1 · Build 21', [
+    [0, 'The bridge'], [5, 'Pike at Power'], [11, 'Flight line'], [17, 'The hangar'],
+    [29, 'The Foundry'], [43, 'Convoy under fire']
+  ]],
   crossfire: ['Crossfire', 'Gameplay preview · v0.8.1 · Build 11', [
     [0, 'Battery line'], [6.9, 'Kite’s distress call'], [17.85, 'Finch under fire'],
     [28.95, 'Warden’s railgun'], [38.75, 'Command bridge'], [42.49, 'Flight hangar'],
@@ -332,6 +341,7 @@ function openClip(key, cue = 0) {
   startingAt = scenes?.[cue]?.[0] || 0;
   player.classList.toggle('tall', !!scenes || key === 'deck');
   player.classList.toggle('chaptered', !!scenes);
+  player.classList.toggle('full-height', ['air-in-the-line','command-watch'].includes(key));
   $('#clip-name').textContent = name;
   $('#clip-info').textContent = info;
   $('.scrub').hidden = !scenes;
@@ -382,42 +392,25 @@ listen(player, 'close', () => {
   setSound(ambientEnabled);
 });
 
-// The watch is independent of the ship currently open in the fleet viewer.
-const watch = [
-  {
-    name: 'Cmdr. Imani Ross', post: 'Air group',
-    line: $('#dispatch').textContent
-  },
-  {
-    name: 'Lt. Sera Vale', post: 'Tactical',
-    line: 'Vale keeps a list of names under the gun plot. Everyone who lived through the night after your last delivery.'
-  },
-  {
-    name: 'Chief Oren Pike', post: 'Engineering',
-    line: 'Pike can strip two repair kits to boost the shields. If they fail, his crew patches the hull by hand.'
-  }
+// The hero highlights the three carriers. Opening the viewer selects that hull.
+const showcase = [
+  {index: 1, role: 'Fighter carrier'},
+  {index: 0, role: 'Precision fire'},
+  {index: 2, role: 'Heavy broadside'}
 ];
-// Size the row to the longest dispatch, even when the font or viewport changes.
-for (const {line} of watch) {
-  const measure = document.createElement('p');
-  measure.setAttribute('aria-hidden', 'true');
-  measure.textContent = line;
-  $('.dispatch').append(measure);
-}
 const posters = $$('.poster');
 const hero = $('.hero');
-let officer = 0;
-function changeWatch(step) {
-  officer = (officer + step + watch.length) % watch.length;
-  const image = posters[officer];
+let slide = 0;
+function showCarrier(step) {
+  slide = (slide + step + showcase.length) % showcase.length;
+  const image = posters[slide];
   const reveal = () => {
-    if (image !== posters[officer]) return;
-    const {name, post, line} = watch[officer];
+    if (image !== posters[slide]) return;
+    const {index, role} = showcase[slide];
     posters.forEach(img => img.classList.toggle('active', img === image));
-    $('#featured').textContent = name;
-    $('#station').textContent = post;
-    $('#dispatch').textContent = line;
-    $('.counter b').textContent = '0' + (officer + 1);
+    $('#featured').textContent = ships[index].name;
+    $('#station').textContent = role;
+    $('.counter b').textContent = '0' + (slide + 1);
     hero.removeAttribute('aria-busy');
   };
   if (image.complete && image.naturalWidth) return reveal();
@@ -425,10 +418,10 @@ function changeWatch(step) {
   image.onload = reveal;
   image.onerror = () => {
     image.removeAttribute('src');
-    if (image !== posters[officer]) return;
-    officer = posters.findIndex(img => img.classList.contains('active'));
+    if (image !== posters[slide]) return;
+    slide = posters.findIndex(img => img.classList.contains('active'));
     hero.removeAttribute('aria-busy');
-    report('Unable to load this portrait.');
+    report('Unable to load this carrier.');
   };
   if (!image.hasAttribute('src')) image.src = image.dataset.src;
 }
@@ -452,15 +445,15 @@ function bindCarousel(element, prev, next, turn) {
   });
   listen(element, 'touchcancel', () => { start = null; });
 }
-bindCarousel(hero, '.prev', '.next', changeWatch);
+bindCarousel(hero, '.prev', '.next', showCarrier);
 
 // Reproduce the trade-offs shown in the Night Watch officer screens locally.
 const officers = {
   ross: {
-    name: 'Cmdr. Imani Ross', job: 'Air group', system: 'Sortie tempo',
-    quote: 'A-12 is grounded. I’ve pulled the pins. We can pay the yard or use our own shop once we’re under way. Your call.',
+    name: 'Cmdr. Imani Ross', job: 'Flight Ops', system: 'Sortie tempo',
+    quote: 'The new pilots still write their names on the canopy. Makes my job harder. How hard do you want me to push them?',
     orders: [
-      ['Turn them around fast', 'Rearming takes 20% less time. Each flight adds 8 extra wear.'],
+      ['Turn them around fast', 'Rearming takes 20% less time. Each flight adds 8 extra wear before engine tuning.'],
       ['Give the shop more hands', 'Maintenance takes 35% less time. Rearming takes 15% longer.'],
       ['Keep the regular rotation', 'Standard rearm and maintenance times.']
     ]
@@ -475,7 +468,7 @@ const officers = {
     ]
   },
   pike: {
-    name: 'Chief Oren Pike', job: 'Engineering', system: 'Stores allocation',
+    name: 'Chief Oren Pike', job: 'Power', system: 'Stores allocation',
     quote: 'Come down to the yard when you can. Worst hit was here. Hull. The full job will run 946 credits.',
     orders: [
       ['Wind extra shield coils', 'Gain 18 shield points. Give up two repair kits.'],
@@ -485,7 +478,7 @@ const officers = {
   }
 };
 const roster = $$('.roster button');
-const orders = $$('.orders button');
+const orders = $$('#crew .orders button');
 const currentOrders = {ross: 2, vale: 2, pike: 2};
 let onDuty = 'ross';
 function giveOrder(index) {
@@ -495,13 +488,14 @@ function giveOrder(index) {
 }
 function showOfficer(key) {
   onDuty = key;
+  $('.watch-art img').src = key + '.webp';
   const member = officers[key];
   roster.forEach(button => pressed(button, button.dataset.officer === key));
   $('#speaker').textContent = member.name + '  /  ' + member.job;
   $('#message').textContent = '“' + member.quote + '”';
   $('#sys-name').textContent = member.system;
   $('#order-film').dataset.cue = {vale: 3, pike: 4, ross: 5}[key];
-  $('#order-film span').textContent = 'See ' + member.name.split(' ').pop() + '’s orders in game';
+  $('#order-film span').textContent = 'Archive · ' + member.name.split(' ').pop() + '’s orders';
   orders.forEach((button, i) => { button.textContent = member.orders[i][0]; });
   giveOrder(currentOrders[key]);
 }
@@ -513,9 +507,52 @@ orders.forEach((button, i) => listen(button, 'click', () => {
     result.scrollIntoView({block: 'nearest'});
   }
 }));
-listen($('.byline'), 'click', () => {
+$$('.byline, .actions a').forEach(link => listen(link, 'click', () => {
   const active = posters.findIndex(img => img.classList.contains('active'));
-  showOfficer(['ross', 'vale', 'pike'][active]);
+  showShip(showcase[active].index);
+}));
+
+const fitChoices = $$('.bay-options button');
+const fitText = [
+  $('#fit').textContent,
+  'Four cells on each flank add 24 shield points. The bank takes the space Bravo would use to launch.',
+  'Gantry cranes straddle the service cradles. Carry 10 repair kits instead of eight and use one every 18 seconds instead of 28.'
+];
+fitChoices.forEach((button, index) => listen(button, 'click', () => {
+  fitChoices.forEach((choice, i) => pressed(choice, i === index));
+  $('#fit').textContent = fitText[index];
+}));
+
+// A reversible web demonstration. The actual ship order is permanent.
+const repairs = $$('.work-orders .orders button');
+const sign = $('#sign');
+const receipt = $('#receipt');
+const note = receipt.textContent;
+const results = [
+  'Pressure bottle fitted. Shield restart drops from 9.0 to 8.5 seconds after a hit. You gain half a second.',
+  'Bleed line fitted. Recovery rises from 0.65 to 0.70 shield points per second, a gain of 0.05.'
+];
+let selection = -1;
+let signed = false;
+repairs.forEach((button, index) => listen(button, 'click', () => {
+  selection = index;
+  repairs.forEach((choice, i) => pressed(choice, i === index));
+  sign.disabled = false;
+  receipt.textContent = note;
+}));
+listen(sign, 'click', () => {
+  signed = !signed;
+  repairs.forEach(button => {
+    button.disabled = signed;
+    if (!signed) pressed(button, false);
+  });
+  receipt.textContent = signed ? results[selection] : note;
+  sign.textContent = signed ? 'Reset preview' : 'Sign order';
+  if (!signed) {
+    selection = -1;
+    sign.disabled = true;
+    repairs[0].focus({preventScroll:true});
+  }
 });
 
 const panorama = $('#panorama');
@@ -618,7 +655,7 @@ if (!reduceMotion.matches && !navigator.connection?.saveData && 'IntersectionObs
       burst.pause();
       return;
     }
-    if (!burst.hasAttribute('src')) burst.src = 'burst.mp4';
+    if (!burst.hasAttribute('src')) burst.src = 'salvo.mp4';
     if (!burst.ended) burst.play().catch(() => {});
   });
   listen(burst, 'playing', () => burst.classList.add('playing'));
