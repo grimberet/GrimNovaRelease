@@ -22,8 +22,8 @@
   <link rel="preload" as="font" href="SpaceGrotesk_700Bold.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="DMMono_400Regular.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="BarlowCondensed_700Bold.woff" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="site.css?v=22">
-  <script defer src="site.js?v=22"></script>
+  <link rel="stylesheet" href="site.css?v=22b">
+  <script defer src="site.js?v=22b"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -239,7 +239,7 @@
           <p>Tap a console to give an order. Walk over to talk. When Ross turns up by the hangar folding a work order, follow her lead down to the Foundry.</p>
           <button data-clip="command-watch" class="night" aria-haspopup="dialog">
             <span class="play-ring"><svg aria-hidden="true"><use href="#play"/></svg></span>
-            <span>Play Command Watch<small>v0.15.1 &nbsp; · &nbsp; 01:00</small></span>
+            <span>Watch the crew<small>v0.15.1 &nbsp; · &nbsp; 01:00</small></span>
           </button>
         </div>
         <div class="caption pick">Choose an officer to try an order</div>
@@ -305,7 +305,7 @@
             <button aria-pressed="true">Judgement</button><button aria-pressed="false">Nemesis</button><button aria-pressed="false">Leviathan</button>
           </div>
         </div>
-        <p class="kit">Each hull starts with different equipment. Between crossings, you can fit any kit to any of the three.</p>
+        <p class="kit">Inspect the three base hulls. Each starts with different equipment, but all three can fit the same kit between crossings.</p>
         <div class="ship-grid">
           <div class="viewer">
             <div class="diagram" role="group" aria-label="Carrier viewer">
@@ -350,14 +350,27 @@
       <div class="wrap fittings">
         <div>
           <div class="kicker"><i></i>Engineering &nbsp; / &nbsp; Bay 02</div>
-          <h3>One bay, three fits</h3>
+          <h3>Compare service modules</h3>
           <button class="sample" data-clip="air-in-the-line" data-cue="3"><svg aria-hidden="true"><use href="#play"/></svg>See the refit</button>
         </div>
         <div>
           <div class="choices bay-options" role="group" aria-label="Compare Bay 02 modules">
             <button aria-pressed="true">Bravo</button><button aria-pressed="false">Shield bank</button><button aria-pressed="false">Workshop</button>
           </div>
-          <p id="fit" role="status">Launch tracks run down both flanks. A second squadron joins Alpha and you decide which wing flies first.</p>
+          <div class="module">
+            <svg viewBox="0 0 128 80" aria-hidden="true" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="2">
+              <path d="M4 28V6h21m78 0h21v22M4 52v22h21m78 0h21V52" opacity=".35"/>
+              <g class="tracks"><path d="M16 23h96v9H16zm0 25h96v9H16zM24 32v16m80-16v16"/>
+                <path d="M39 20l7 7-7 8m15-15 7 7-7 8M39 45l7 7-7 8m15-15 7 7-7 8" stroke="#fe765c" stroke-width="3"/></g>
+              <g class="cells">
+                <path d="M18 23h92v34H18zM41 23v34m23-34v34m23-34v34"/>
+                <path d="M26 30v20m7-20v20m16-20v20m7-20v20m16-20v20m7-20v20m16-20v20m7-20v20" stroke="#fe765c" stroke-width="3"/>
+              </g>
+              <g class="gantry"><path d="M20 63V17h88v46m-80 0V26h72v37M12 63h104M42 63V50h44v13M38 17l9 9 9-9 9 9 9-9 9 9"/>
+                <path d="M64 26v10q8 8-2 9l-4-4M53 29h22" stroke="#fe765c" stroke-width="3"/></g>
+            </svg>
+            <p id="fit" role="status">Launch tracks run down both flanks. A second squadron joins Alpha and you decide which wing flies first.</p>
+          </div>
         </div>
       </div>
     </section>

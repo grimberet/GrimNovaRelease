@@ -30,8 +30,8 @@ const clips = {
     [43.6, 'Railgun drill'], [50, 'The Vesper Run']
   ]],
   'command-watch': ['Command Watch', 'Desktop capture · v0.15.1 · Build 21', [
-    [0, 'The bridge'], [5, 'Pike at Power'], [11, 'Flight line'], [17, 'The hangar'],
-    [29, 'The Foundry'], [43, 'Convoy under fire']
+    [0, 'The bridge'], [4.5, 'Pike at Power'], [9.6, 'Flight line'], [15.95, 'The hangar'],
+    [27.1, 'The Foundry'], [41.85, 'Convoy under fire']
   ]],
   crossfire: ['Crossfire', 'Gameplay preview · v0.8.1 · Build 11', [
     [0, 'Battery line'], [6.9, 'Kite’s distress call'], [17.85, 'Finch under fire'],
@@ -469,7 +469,7 @@ const officers = {
   },
   pike: {
     name: 'Chief Oren Pike', job: 'Power', system: 'Stores allocation',
-    quote: 'Come down to the yard when you can. Worst hit was here. Hull. The full job will run 946 credits.',
+    quote: 'Those crates need power all the way in. I can strip two kits for shield coils. Or keep more steel for the patch crews.',
     orders: [
       ['Wind extra shield coils', 'Gain 18 shield points. Give up two repair kits.'],
       ['Pack the repair lockers', 'Carry two more repair kits. Lose 12 shield points.'],
@@ -520,6 +520,7 @@ const fitText = [
 ];
 fitChoices.forEach((button, index) => listen(button, 'click', () => {
   fitChoices.forEach((choice, i) => pressed(choice, i === index));
+  $('.module').dataset.fit = String(index);
   $('#fit').textContent = fitText[index];
 }));
 
