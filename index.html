@@ -5,25 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Grim Nova — Android Playtest | The Vesper Run</title>
   <meta name="description" content="Command Judgement, a rebel supercarrier carrying medicine through five blockades. Watch the Vesper Run and download the offline, single-player Android playtest.">
-  <meta name="theme-color" content="#05090e">
+  <meta name="theme-color" content="#0b0908">
   <meta property="og:title" content="Grim Nova — The Vesper Run">
-  <meta property="og:description" content="Five blockades. Forty-eight crates of medicine. One rebel supercarrier.">
+  <meta property="og:description" content="Vesper is rationing medicine. Command a rebel supercarrier through five blockades to get the next shipment in.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://grimnova.com/">
-  <meta property="og:image" content="https://grimnova.com/vesper-run.jpg">
-  <meta property="og:image:alt" content="Grim Nova. Judgement crosses the sunlit edge of a planet.">
+  <meta property="og:image" content="https://grimnova.com/vesper-run.jpg?v=3">
+  <meta property="og:image:alt" content="A fighter breaks away from a burning wreck beneath the mirrored visor of Commander Ross.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="nova.svg">
+  <link rel="icon" type="image/svg+xml" href="nova.svg?v=3">
   <link rel="canonical" href="https://grimnova.com/">
-  <link rel="preload" as="image" href="judgement-orbit.webp">
+  <link rel="preload" as="image" href="ross.webp">
   <link rel="preload" as="font" href="SpaceGrotesk_400Regular.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="SpaceGrotesk_700Bold.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="DMMono_400Regular.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="BarlowCondensed_700Bold.woff" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="site.css?v=2">
-  <script defer src="site.js?v=2"></script>
+  <link rel="stylesheet" href="site.css?v=3">
+  <script defer src="site.js?v=3"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -47,21 +47,24 @@
       <symbol id="brand" viewBox="0 0 926 100">
         <use href="#grim"/><use href="#nova" x="470"/>
       </symbol>
-      <linearGradient id="ceramic" x1="0" y1="0" x2=".21" y2="1">
-        <stop stop-color="#fffdf2"/><stop offset=".3" stop-color="#eee8d7"/><stop offset=".85" stop-color="#d7cfbf"/><stop offset="1" stop-color="#958a7e"/>
+      <linearGradient id="bone" x2=".14" y2="1">
+        <stop stop-color="#fff9e9"/><stop offset=".7" stop-color="#e9e1cd"/><stop offset="1" stop-color="#c3b59e"/>
       </linearGradient>
-      <linearGradient id="steel" x1="0" y1="0" x2=".19" y2="1">
-        <stop stop-color="#f4ffff"/><stop offset=".45" stop-color="#daecf7"/><stop offset=".85" stop-color="#acc5d6"/><stop offset="1" stop-color="#7790a6"/>
+      <linearGradient id="oxide" x2=".23" y2="1">
+        <stop stop-color="#ff492e"/><stop offset=".6" stop-color="#ee3925"/><stop offset="1" stop-color="#ba2414"/>
       </linearGradient>
-      <filter id="worn" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency=".55 .85" numOctaves="3" seed="7" result="grain"/>
-        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .63 .63 .63 0 -1.01" result="etch"/>
-        <feComposite in="etch" in2="SourceGraphic" operator="atop"/>
+      <filter id="ink" x="-1%" y="-1%" width="102%" height="102%" color-interpolation-filters="sRGB">
+        <feTurbulence baseFrequency=".52 .70" type="fractalNoise" seed="19" numOctaves="3" result="dots"/>
+        <feColorMatrix in="dots" type="matrix" values="0 0 0 0 .02  0 0 0 0 .01  0 0 0 0 .01  2.1 2.1 1.7 0 -3.32" result="pits"/>
+        <feComposite in="pits" in2="SourceGraphic" operator="atop" result="print"/>
+        <feTurbulence baseFrequency=".038 .11" type="turbulence" seed="2" numOctaves="4" result="grain"/>
+        <feDisplacementMap in="print" in2="grain" scale="1.68" xChannelSelector="R" yChannelSelector="G"/>
       </filter>
-      <mask id="paint" maskUnits="userSpaceOnUse" x="0" y="0" width="456" height="216">
-        <rect fill="white" width="456" height="216"/>
-        <path fill="#131313" d="m0 51 3 1 -2 6 5 4 -6 -2zM89 0l-6 2-1 3-6-5zm39 0 4 5 3-1 1-4zm44 100 4-3-10 3zm59-69 2 2-2 13-2-1zm24 69 3-4 1 2 8-2 3 4zm112-45 8-11-4 10zm31 45 4-5-1 5zm41-98 5 4-5 8 1 4-2-1zm-433 112 4 6-2-1-3-5zm92 0 2 2-3 3-5-5zm25 25 3 7-3 6zm28 75 4-3 10 3zm47-77 4-2 1-3 3 5zm31 54 2 5-3 2 1-7zm27-78 7 5 4-5zm56 101 4-7-1 7zm77-100 3 5 8-5zm59 100-4-6-7 3 3 3z"/>
-        <path fill="none" stroke="#242424" stroke-width=".84" opacity=".7" d="M-3 16 26 7m-18 9 9-3m21 74 53-38m-28 23 22-16m-4 43 41-8m-15 4 20-5M147 35 122 9m72 40 28-31m-6 9 8-11m23 46 7 2m-3 0 14 3m0 1 4 2m37-11 10-15m-13 14 23-25m42 52 37 15m-4-4 6 3m19-52 20-28M7 187l16 6m-4-3 19 7m41-25 42-46m-14 14 7-10m35 74 13-7m41-18 35-14m24-32 8-2m-13 4 38-11m5 60 16 16m-5-9 12 11m44-18 21-24m41 37 20-12"/>
+      <mask id="wear" maskUnits="userSpaceOnUse" x="0" y="0" width="432" height="272">
+        <rect fill="white" width="432" height="272"/>
+        <path d="M0 58h112v2H0zM177 0h3v30h-3zM169 138h3v134h-3zM0 218h110v2H0zM358 140h3v33h-3z"/>
+        <path d="M0 35l4 5-4 4zm90-35-9 5-7-5zm44 0 7 4 2-3 5 3V0zm47 132 8-2-2-4 8 6zm37-60 4 2-1 4-4-2zm69-72 6 6 5-3-1-3zm34 125-4 6-3-2 1-4zm39-53 7-16-6 7-3 4zm70-48-6 9 5 3zm-421 116 5 5 8-5zm15 132 6-5 4 4 7 1zm67-55-4 4-4-2 4-5zm29-56 4 6-3 7-2-8zm24 111 6-4 14 4zm69-128-4 9-5-13zm22-4 2 8 6-8zm32 100 6 13-2-12zm33 32 2-6 5 1 1 5zm100 0 14-6 4 3 6-5-2 8z"/>
+        <path fill="none" stroke="#191919" opacity=".8" stroke-width=".9" d="M14 16 48 2M12 20l14-5M-2 114l29-33M4 103l9-6M12 112l38-25M22 105l5-3M90 44l14-29m-7 18 8-12m16 84 68-32m-58 24 26-12m42-41 29 6m-28-2 9 2m36 65 52-41m-6-67 23 29m-4-9 9 12m18 44 13 8m-17 12 14-9m56-38 29-42m-21 42 9-14M27 180l67-26M68 167l15-4m-22 93 32-38m-21 29 16-13m37-69 28 10m-31-8 21 8m48 65 38-14m-15 8 12-4m36-21 54-48m-39 37 22-17m22 69 36-23m-13 5 17-8m8-64 31 17m-6-6 14 6m-1 81 27-15"/>
       </mask>
       <symbol id="play" viewBox="0 0 20 20"><path fill="currentColor" d="m4 2 14 8-14 8Z"/></symbol>
       <symbol id="left" viewBox="0 0 24 24"><path d="M14.7 5 7.8 12l6.9 7" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol>
@@ -78,10 +81,10 @@
       </a>
       <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><i></i><i></i></button>
       <nav id="navigation" aria-label="Main">
-        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#overview" aria-current="location">The watch</a>
         <a href="#mission">Mission</a>
         <a href="#fleet">Fleet</a>
-        <a href="#media">Media</a>
+        <a href="#media">Footage</a>
         <a href="#android">Download</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -96,72 +99,86 @@
 
   <main>
     <section class="hero" id="overview" aria-label="Grim Nova" tabindex="-1">
-      <div class="space" aria-hidden="true">
-        <img class="orbit active" width="1840" height="855" src="judgement-orbit.webp" fetchpriority="high" alt="">
-        <img class="orbit" width="1839" height="855" data-src="nemesis-orbit.webp" alt="">
-        <img class="orbit" width="1840" height="855" data-src="leviathan-orbit.webp" alt="">
+      <div class="key-art" aria-hidden="true">
+        <img class="poster active" src="ross.webp" width="1672" height="941" fetchpriority="high" alt="">
+        <img class="poster" data-src="vale.webp" width="1672" height="941" alt="">
+        <img class="poster" data-src="pike.webp" width="1672" height="941" alt="">
       </div>
+      <canvas class="cinders" aria-hidden="true"></canvas>
       <div class="wrap hero-main">
-        <div class="kicker"><i></i>Tactical space combat</div>
+        <div class="eyebrow"><span></span>Tactical space combat</div>
         <h1><span class="sr">Grim Nova</span>
-          <svg aria-hidden="true" viewBox="0 0 456 216">
-            <g fill="url(#steel)" filter="url(#worn)" mask="url(#paint)">
-              <use href="#grim" fill="url(#ceramic)" transform="scale(1.026 1)"/>
-              <use href="#nova" y="114"/>
+          <svg viewBox="-2 -2 436 276" aria-hidden="true">
+            <g mask="url(#wear)" fill-rule="evenodd" filter="url(#ink)">
+              <g fill="url(#bone)">
+                <path d="M14 0H98L112 14V45H75V30H38V102H75V80H55V56H112V118L98 132H14L0 118V14Z"/>
+                <path d="M121 0H216L230 14V73L217 86L235 132H194L179 89H160V132H121ZM160 30V61H192V30Z"/>
+                <path d="M242 0H280V132H242Z"/>
+                <path d="M289 0H333L360 65L387 0H431V132H395V65L370 123H350L325 65V132H289Z"/>
+              </g>
+              <g fill="url(#oxide)" transform="translate(0 140)">
+                <path d="M0 0H37L74 66V0H109V132H73L35 65V132H0Z"/>
+                <path d="M132 0H213L227 14V118L213 132H132L118 118V14ZM156 31V101H189V31Z"/>
+                <path d="M233 0H273L286 88L301 0H340L308 132H265Z"/>
+                <path d="M352 0H397L432 132H392L387 109H357L352 132H313ZM372 37L362 84H382Z"/>
+              </g>
             </g>
-            <path class="ember" fill="#ff792e" d="m394 166 20 48h-40Z"/>
           </svg>
         </h1>
-        <p>Smuggle medicine through five blockades in a rebel supercarrier. To aim the railgun, turn the whole ship.</p>
+        <div class="dispatch"><p id="dispatch">Vesper’s wards are down to half doses. Take a rebel supercarrier through five blockades to get the medicine in.</p></div>
         <div class="actions">
-          <a class="btn primary" href="#android">Android playtest<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <button class="btn secondary" data-clip="vesper"><svg aria-hidden="true"><use href="#play"/></svg>Watch trailer</button>
+          <a class="btn primary" href="#android"><svg aria-hidden="true"><use href="#arrow"/></svg>Android playtest</a>
+          <button class="trailer" data-clip="vesper">
+            <span class="play-ring"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            <span><span class="watch-label">Watch </span>trailer<small>00:21</small></span>
+          </button>
         </div>
-        <div class="release">v0.5.0 <span>/</span> Single player <span>/</span> Offline</div>
+        <div class="release">v0.5.0 <i></i> Offline <i></i> Single player</div>
       </div>
       <div class="hero-foot wrap">
-        <a href="#mission" class="scroll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 7 7 7-7M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Mission briefing</a>
-        <div class="slider" role="group" aria-label="Featured supercarriers">
-          <div class="slide-info" aria-live="polite" aria-atomic="true">
-            <span class="counter"><b>01</b> / 03</span><a href="#fleet" title="Inspect this carrier"><span id="featured">Judgement</span><span id="availability">Playable now</span></a>
+        <a href="#mission" class="scroll"><svg aria-hidden="true"><use href="#arrow"/></svg>Mission briefing</a>
+        <div class="slider" role="group" aria-label="Meet the watch">
+          <div class="slide-info" aria-atomic="true" aria-live="polite">
+            <span class="counter"><b>01</b> / 03</span>
+            <span class="byline"><span id="featured">Cmdr. Imani Ross</span><span id="station">Air group</span></span>
           </div>
           <div class="slide-buttons">
-            <button class="square prev" aria-label="Previous supercarrier"><svg aria-hidden="true"><use href="#left"/></svg></button>
-            <button class="square next" aria-label="Next supercarrier"><svg class="flip" aria-hidden="true"><use href="#left"/></svg></button>
+            <button class="square prev" aria-label="Previous officer"><svg aria-hidden="true"><use href="#left"/></svg></button>
+            <button class="square next" aria-label="Next officer"><svg class="flip" aria-hidden="true"><use href="#left"/></svg></button>
           </div>
         </div>
       </div>
     </section>
     <section id="mission" class="section">
-      <img class="bay" src="flight-bay.webp" alt="A pilot stands beside crates of medicine in a worn flight bay overlooking a blazing nova." width="1942" height="809" loading="lazy">
+      <img class="bay" src="ward.webp" alt="A nurse holds a patient’s hand under the red emergency light on Vesper Station." width="1942" height="809" loading="lazy">
       <div class="wrap two">
         <div class="brief">
-          <div class="kicker"><i></i>Mission briefing</div>
+          <div class="kicker"><i></i>Vesper Station &nbsp; / &nbsp; Under blockade</div>
           <h2>The Vesper Run</h2>
-          <p>Vesper Station is cut off. You have 48 crates of medicine in the hold and five blockade lines ahead. The rebellion pays you for the delivery. Every fight is optional.</p>
+          <p>Your crew gave up their bunks to keep 48 crates of medicine cold. Now you have to get Judgement through five blockade lines. You get paid for the delivery. Every fight is optional.</p>
           <div class="choices tactics" role="group" aria-label="Choose a route through the third blockade">
             <button aria-pressed="true">Hit the relay</button>
             <button aria-pressed="false">Flank the field</button>
           </div>
-          <p id="tactic" aria-live="polite">Line up the escort with the relay behind it. One railgun shot can punch through both and open a gap in the field.</p>
+          <p id="tactic" aria-live="polite">The railgun is fixed. Turn the whole carrier to line up an escort with the relay behind it. One shot can take out both.</p>
         </div>
         <figure class="chart">
           <svg viewBox="0 0 570 350" role="img" aria-label="A route from the convoy through five blockade lines to Vesper Station. The carrier attacks the third relay.">
             <defs>
-              <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 36V0H36" fill="none" stroke="#6c8597" stroke-opacity=".22"/></pattern>
-              <pattern id="hazard" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#fe692d" stroke-width="2" opacity=".48"/></pattern>
-              <path id="gate" d="M0 -67V67 M-4 -67H4 M-4 67H4 M0 -6L6 0 0 6 -6 0Z" stroke="#ff7c42" fill="#eb622e"/>
+              <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 36V0H36" fill="none" stroke="#9d9683" stroke-opacity=".22"/></pattern>
+              <pattern id="hazard" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#f34430" stroke-width="2" opacity=".48"/></pattern>
+              <path id="gate" d="M0 -67V67 M-4 -67H4 M-4 67H4 M0 -6L6 0 0 6 -6 0Z" stroke="#ff5643" fill="#dc3524"/>
               <g id="field"><rect x="-7" y="-67" width="14" height="134" fill="url(#hazard)"/><use href="#gate"/></g>
             </defs>
             <rect width="570" height="350" fill="url(#grid)"/>
-            <g class="station" transform="translate(503 93)" fill="none" stroke="#9fe1ff">
+            <g class="station" transform="translate(503 93)" fill="none" stroke="#fff4dc">
               <circle r="144" opacity=".19"/><circle r="91" opacity=".32"/><circle r="49" opacity=".4" stroke-dasharray="2 5"/>
               <circle r="22" stroke-width="2"/><circle r="14"/><path d="M-27 0H27M0 -27V27" stroke-width="6"/>
               <circle r="5" stroke="none" fill="#fff"/>
             </g>
-            <path d="M54 260 134 203 211 184 M338 174 424 150 477 104" stroke="#dbeeff" stroke-width="2" stroke-dasharray="7 5" fill="none" class="route"/>
-            <path id="approach" d="M211 184 291 123 338 174" stroke="#ff934c" stroke-width="3" stroke-dasharray="7 5" fill="none" class="route"/>
-            <g id="target" transform="translate(291 123)" fill="none" stroke="#ff975b">
+            <path d="M54 260 134 203 211 184 M338 174 424 150 477 104" stroke="#fff3df" stroke-width="2" stroke-dasharray="7 5" fill="none" class="route"/>
+            <path id="approach" d="M211 184 291 123 338 174" stroke="#ff6f53" stroke-width="3" stroke-dasharray="7 5" fill="none" class="route"/>
+            <g id="target" transform="translate(291 123)" fill="none" stroke="#ff4937">
               <circle r="30" stroke-dasharray="2 6"/><circle r="19" stroke-width="2"/>
               <path d="M0-25v12M-25 0h12M0 25V13M25 0H13" stroke-width="2"/>
             </g>
@@ -172,7 +189,7 @@
             <g transform="translate(54 260) rotate(54)" fill="#fff"><path d="M-2 -23 -12 12 -5 8 -4 17 4 17 5 8 12 12 2 -23 0 -1Z"/></g>
             <g fill="#ebf0f4" class="chart-labels" letter-spacing="1.2">
               <text x="26" y="304">JUDGEMENT</text><text x="540" y="37" text-anchor="end">VESPER STATION</text>
-              <text x="26" y="39" fill="#ff894d">05 / BLOCKADES</text>
+              <text x="26" y="39" fill="#ff7463">05 / BLOCKADES</text>
             </g>
           </svg>
           <figcaption><span>Blockade 03</span><span id="route-label">Direct approach</span></figcaption>
@@ -181,7 +198,7 @@
     </section>
     <section id="fleet" class="section">
       <div class="wrap">
-        <div class="kicker"><i></i>Supercarriers</div>
+        <div class="kicker"><i></i>Carrier identification</div>
         <div class="row">
           <h2>The rebel fleet</h2>
           <div class="choices ships" role="group" aria-label="Select a carrier">
@@ -198,8 +215,8 @@
                   <circle cx="180" cy="180" r="149" stroke-width=".7"/>
                   <path d="M180 0v48M180 312v48M0 180h48M312 180h48"/>
                 </g>
-                <path stroke="#ff8748" stroke-width="3" d="M180 11a169 169 0 0 1 119.5 49.5"/>
-                <path fill="#ff8748" d="M174 1h12l-6 9z"/>
+                <path stroke="#f4432a" stroke-width="3" d="M180 11a169 169 0 0 1 119.5 49.5"/>
+                <path fill="#f4432a" d="M174 1h12l-6 9z"/>
               </svg>
               <span class="degrees" aria-hidden="true"></span>
               <canvas class="spin-frame" width="768" height="398" aria-hidden="true"></canvas>
@@ -222,6 +239,7 @@
               <h3 id="ship-name">Judgement</h3>
               <p id="description">A railgun runs the length of the hull. Line up a relay behind an escort and one round can take them both. Cut thrust and let the ship drift while you turn the bow for the next shot.</p>
             </div>
+            <button id="in-orbit" class="sample" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#arrow"/></svg>View in orbit</button>
             <button id="weapon" class="sample" aria-pressed="false">
               <svg aria-hidden="true"><use href="#wave"/></svg><span>Hear the spinal gun</span>
             </button>
@@ -231,15 +249,15 @@
     </section>
     <section id="media" class="section">
       <div class="wrap">
-        <div class="kicker"><i></i>Gameplay footage</div>
-        <h2>Flight recordings</h2>
+        <div class="kicker"><i></i>Flight recorder</div>
+        <h2>Combat footage</h2>
         <div class="gallery">
           <button data-clip="vesper">
-            <span class="thumb"><img src="vesper.webp?v=2" alt="" loading="lazy"><svg aria-hidden="true"><use href="#play"/></svg><small>00:21</small></span>
+            <span class="thumb"><img src="vesper.webp?v=3" alt="" loading="lazy"><svg aria-hidden="true"><use href="#play"/></svg><small>00:21</small></span>
             <span>The Vesper Run</span><span class="film-type">Combat trailer</span>
           </button>
           <button data-clip="blockade">
-            <span class="thumb"><img src="blockade.webp?v=2" alt="" loading="lazy"><svg aria-hidden="true"><use href="#play"/></svg><small>00:28</small></span>
+            <span class="thumb"><img src="blockade.webp?v=3" alt="" loading="lazy"><svg aria-hidden="true"><use href="#play"/></svg><small>00:28</small></span>
             <span>Meet the blockade fleet</span><span class="film-type">Enemy encounters</span>
           </button>
           <button data-clip="deck">
@@ -250,6 +268,7 @@
       </div>
     </section>
     <section id="android" class="section">
+      <img class="hangar" src="flight-bay.webp" alt="" width="1942" height="809" loading="lazy">
       <div class="wrap install">
         <div>
           <div class="kicker"><i></i>Android playtest &nbsp; / &nbsp; v0.5.0</div>
@@ -287,6 +306,18 @@
     <div class="copyright"><svg aria-hidden="true"><use href="#star"/></svg>© 2026 Grim Nova</div>
     <a href="#overview">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </div></footer>
+  <dialog id="panorama" aria-labelledby="plate-name">
+    <div class="player-head"><h2 id="plate-name">Judgement</h2><button class="square close-plate" aria-label="Close artwork" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div class="plates">
+      <img class="orbit" data-src="judgement-orbit.webp" alt="Judgement with its long, forked bow above a sunlit planet">
+      <img class="orbit" data-src="nemesis-orbit.webp" alt="Nemesis and its open launch channel above a blue planet">
+      <img class="orbit" data-src="leviathan-orbit.webp" alt="Leviathan firing its broadside over a planet">
+    </div>
+    <div class="plate-foot"><button class="square plate-prev" aria-label="Previous carrier"><svg aria-hidden="true"><use href="#left"/></svg></button>
+      <span id="plate-status">In playtest</span>
+      <button class="square plate-next" aria-label="Next carrier"><svg class="flip" aria-hidden="true"><use href="#left"/></svg></button>
+    </div>
+  </dialog>
   <dialog id="player" class="portrait" aria-labelledby="clip-name">
     <div class="player-head"><h2 id="clip-name">The Vesper Run</h2><button class="square" aria-label="Close video" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
     <video playsinline controls preload="none" aria-labelledby="clip-name" aria-describedby="clip-info"></video>

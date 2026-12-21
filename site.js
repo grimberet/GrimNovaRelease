@@ -202,27 +202,6 @@ function showShip(index) {
     if (angleIndex === spinView) selectView(0);
   }
   const ship = ships[shipIndex];
-  const nextArt = art[shipIndex];
-  function reveal() {
-    if (art[shipIndex] !== nextArt) return;
-    art.forEach(image => image.classList.toggle('active', image === nextArt));
-  }
-  if (!nextArt.hasAttribute('src')) {
-    nextArt.onload = reveal;
-    nextArt.onerror = () => {
-      nextArt.removeAttribute('src');
-      if (art[shipIndex] === nextArt) {
-        report('Carrier artwork unavailable. Returning to Judgement.');
-        showShip(0);
-      }
-    };
-    nextArt.src = nextArt.dataset.src;
-  } else if (nextArt.complete && nextArt.naturalWidth) {
-    reveal();
-  }
-  $('.counter b').textContent = '0' + (shipIndex + 1);
-  $('#featured').textContent = ship.name;
-  $('#availability').textContent = shipIndex === 0 ? 'Playable now' : 'In development';
   shipControls.forEach((button, i) => pressed(button, i === shipIndex));
   selectView(angleIndex);
   $('#ship-name').textContent = ship.name;
@@ -250,25 +229,8 @@ listen(diagram, 'pointermove', event => {
   drawFrame(drag.initial + offset);
 });
 listen(diagram, 'lostpointercapture', () => { drag = null; });
-listen($('.prev'), 'click', () => showShip(shipIndex - 1));
-listen($('.next'), 'click', () => showShip(shipIndex + 1));
 shipControls.forEach((button, i) => listen(button, 'click', () => showShip(i)));
 viewControls.forEach((button, i) => listen(button, 'click', () => selectView(i)));
-listen($('.slider'), 'keydown', event => {
-  if (event.key === 'ArrowRight') showShip(shipIndex + 1);
-  if (event.key === 'ArrowLeft') showShip(shipIndex - 1);
-});
-let start;
-listen($('.hero'), 'touchstart', event => {
-  start = event.touches.length === 1 && !event.target.closest('a,button') ? event.touches[0] : null;
-});
-listen($('.hero'), 'touchend', event => {
-  if (!start) return;
-  const dx = event.changedTouches[0].clientX - start.clientX;
-  const dy = event.changedTouches[0].clientY - start.clientY;
-  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 2) showShip(shipIndex - Math.sign(dx));
-  start = null;
-});
 listen(sample, 'click', () => {
   if (!effect.paused) return stopEffect();
   effect.src = ships[shipIndex].sound + '.mp3';
@@ -286,8 +248,8 @@ function openClip(key) {
   player.classList.toggle('tall', key === 'deck');
   $('#clip-name').textContent = clips[key][0];
   $('#clip-info').textContent = clips[key][1];
-  const version = key === 'vesper' ? '?v=2' : '';
-  video.poster = key + '.webp' + (key === 'deck' ? '' : '?v=2');
+  const version = key === 'vesper' ? '?v=3' : '';
+  video.poster = key + '.webp' + (key === 'deck' ? '' : '?v=3');
   video.src = key + '.mp4' + version;
   player.showModal();
   video.play().catch(error => {
@@ -313,3 +275,168 @@ listen(player, 'close', () => {
   video.load();
   setSound(ambientEnabled);
 });
+
+// The watch is independent of the ship currently open in the fleet viewer.
+const watch = [
+  {
+    name: 'Cmdr. Imani Ross', post: 'Air group',
+    line: $('#dispatch').textContent
+  },
+  {
+    name: 'Lt. Sera Vale', post: 'Tactical',
+    line: 'Vale keeps a list of names under the gun plot. Everyone who lived through the night after your last delivery.'
+  },
+  {
+    name: 'Chief Oren Pike', post: 'Engineering',
+    line: 'Pike can strip two repair kits to boost the shields. If they fail, his crew patches the hull by hand.'
+  }
+];
+// Size the row to the longest dispatch, even when the font or viewport changes.
+for (const {line} of watch) {
+  const measure = document.createElement('p');
+  measure.setAttribute('aria-hidden', 'true');
+  measure.textContent = line;
+  $('.dispatch').append(measure);
+}
+const posters = $$('.poster');
+const hero = $('.hero');
+let officer = 0;
+function changeWatch(step) {
+  officer = (officer + step + watch.length) % watch.length;
+  const image = posters[officer];
+  const reveal = () => {
+    if (image !== posters[officer]) return;
+    const {name, post, line} = watch[officer];
+    posters.forEach(img => img.classList.toggle('active', img === image));
+    $('#featured').textContent = name;
+    $('#station').textContent = post;
+    $('#dispatch').textContent = line;
+    $('.counter b').textContent = '0' + (officer + 1);
+    hero.removeAttribute('aria-busy');
+  };
+  if (image.complete && image.naturalWidth) return reveal();
+  hero.setAttribute('aria-busy', 'true');
+  image.onload = reveal;
+  image.onerror = () => {
+    image.removeAttribute('src');
+    if (image !== posters[officer]) return;
+    officer = posters.findIndex(img => img.classList.contains('active'));
+    hero.removeAttribute('aria-busy');
+    report('Unable to load this portrait.');
+  };
+  if (!image.hasAttribute('src')) image.src = image.dataset.src;
+}
+function bindCarousel(element, prev, next, turn) {
+  listen($(prev), 'click', () => turn(-1));
+  listen($(next), 'click', () => turn(1));
+  listen(element, 'keydown', event => {
+    if (event.key === 'ArrowRight') turn(1);
+    if (event.key === 'ArrowLeft') turn(-1);
+  });
+  let start;
+  listen(element, 'touchstart', event => {
+    start = event.touches.length === 1 && !event.target.closest('a,button') ? event.touches[0] : null;
+  });
+  listen(element, 'touchend', event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 2) turn(-Math.sign(dx));
+    start = null;
+  });
+  listen(element, 'touchcancel', () => { start = null; });
+}
+bindCarousel(hero, '.prev', '.next', changeWatch);
+
+const panorama = $('#panorama');
+function displayArt() {
+  const plate = art[shipIndex];
+  art.forEach(image => image.classList.toggle('active', image === plate));
+  $('#plate-name').textContent = ships[shipIndex].name;
+  $('#plate-status').textContent = ships[shipIndex].status;
+  plate.onerror = () => {
+    plate.removeAttribute('src');
+    if (plate !== art[shipIndex]) return;
+    panorama.close();
+    report('Artwork unavailable. You can still use the carrier viewer.');
+  };
+  if (!plate.hasAttribute('src')) plate.src = plate.dataset.src;
+}
+listen($('#in-orbit'), 'click', () => {
+  displayArt();
+  panorama.showModal();
+});
+listen($('.close-plate'), 'click', () => panorama.close());
+listen(panorama, 'click', event => {
+  if (event.target === panorama && !panorama.contains(document.elementFromPoint(event.clientX, event.clientY)?.parentElement)) {
+    panorama.close();
+  }
+});
+bindCarousel(panorama, '.plate-prev', '.plate-next', step => {
+  showShip(shipIndex + step);
+  displayArt();
+});
+
+// Short-lived sparks rise across the dark edge of the poster. No motion when
+// off screen, behind a dialog or when the reader prefers reduced motion.
+const canvas = $('.cinders');
+const ctx = canvas.getContext('2d');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const sparks = [];
+let lastTick = 0;
+let visible = false;
+let motion = 0;
+function ember(randomAge) {
+  const life = 2 + Math.random() * 4;
+  const speed = 16 + Math.random() * 42;
+  return {
+    x: Math.random() * canvas.width, y: canvas.height * (.44 + Math.random() * .6),
+    vx: -speed * (.26 + Math.random() * .5), vy: -speed,
+    size: .5 + Math.random() ** 3 * 1.4, life, age: randomAge ? Math.random() * life : 0
+  };
+}
+function paint(time) {
+  motion = requestAnimationFrame(paint);
+  if (time - lastTick < 40) return;
+  const dt = Math.min(.1, (time - lastTick) / 1000);
+  lastTick = time;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.lineCap = 'round';
+  sparks.forEach((p, i) => {
+    p.age += dt;
+    if (p.age >= p.life) { sparks[i] = ember(false); return; }
+    p.x += (p.vx + 8 * Math.sin(p.age * 5)) * dt;
+    p.y += p.vy * dt;
+    ctx.globalAlpha = Math.sin(Math.PI * p.age / p.life) * (.45 + .24 * Math.sin(p.age * 12));
+    ctx.strokeStyle = p.size > 1 ? '#ff5928' : '#ffc391';
+    ctx.lineWidth = p.size;
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.lineTo(p.x - p.vx * .08, p.y - p.vy * .06);
+    ctx.stroke();
+  });
+}
+function refreshEffects() {
+  cancelAnimationFrame(motion);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (visible && !document.hidden && !reduceMotion.matches && !player.open && !panorama.open) {
+    motion = requestAnimationFrame(paint);
+  }
+}
+if (ctx && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
+  new ResizeObserver(() => {
+    canvas.width = hero.clientWidth;
+    canvas.height = hero.clientHeight;
+    sparks.length = 0;
+    for (let i = 0; i < Math.min(78, canvas.width / 16); i++) sparks.push(ember(true));
+    refreshEffects();
+  }).observe(hero);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    refreshEffects();
+  }).observe(hero);
+  const dialogs = new MutationObserver(refreshEffects);
+  [panorama, player].forEach(item => dialogs.observe(item, {attributes: true, attributeFilter: ['open']}));
+  listen(document, 'visibilitychange', refreshEffects);
+  listen(reduceMotion, 'change', refreshEffects);
+}
