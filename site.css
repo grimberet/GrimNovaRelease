@@ -911,3 +911,28 @@ h1{width:min(31vw,50svh,550px);margin-block:clamp(22px,2vw,36px)}
   .work-grid{grid-template-columns:1fr}
   .story,.work-orders{grid-column:auto}
 }
+
+.audience[hidden],#privacy [hidden],.privacy-link[hidden]{display:none}
+.audience{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-block:1px solid var(--line);padding-block:24px}
+.audience p,#privacy p{font-size:16px;color:#c2ced1;max-width:62ch;margin:0}
+.audience strong{display:block;color:#fff;font-size:22px;margin-bottom:4px}
+#metrics{font-size:14px}
+#privacy{width:510px;padding:24px}
+#privacy h2{font-size:38px}
+#privacy form{float:right}
+#privacy p{margin-top:16px}
+#preferences{margin-top:12px}
+#privacy button,.audience button[data-choice]{min-height:44px;padding:8px 12px;border:1px solid #859197;font:inherit}
+#privacy button:hover,.audience button[data-choice]:hover{background:#283238}
+footer .wrap{flex-wrap:wrap;column-gap:12px}
+.privacy-link{font:inherit;letter-spacing:inherit;text-transform:inherit;min-height:44px}
+#metrics .privacy-link,.privacy-link:hover{color:#ff977f;text-decoration:underline}
+#launch a{font-size:16px;max-width:100%;white-space:normal}
+.release{margin-top:20px}
+.release:has([rel=noreferrer]){flex-wrap:wrap;row-gap:15px}
+@media(max-width:420px){
+  .release:has([rel=noreferrer]){font-size:9px;gap:5px;letter-spacing:0}
+  #release-link[rel]{font-size:10px}
+  #launch a{width:100%}
+  #privacy{padding:16px}
+}

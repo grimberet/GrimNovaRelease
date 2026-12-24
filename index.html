@@ -22,8 +22,9 @@
   <link rel="preload" as="font" href="SpaceGrotesk_700Bold.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="DMMono_400Regular.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="BarlowCondensed_700Bold.woff" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="site.css?v=592c">
+  <link rel="stylesheet" href="site.css?v=592d">
   <script defer src="site.js?v=592c"></script>
+  <script defer src="audience.js?v=1"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -137,7 +138,7 @@
           </a>
           <a class="btn primary" href="#fleet">Explore fleet<svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
-        <div class="release">PC &amp; Android <i></i> In development <i></i> <a href="#journal">Alpha 59.2</a></div>
+        <div class="release">PC &amp; Android <i></i> In development <i></i> <a id="release-link" href="#journal">Alpha 59.2</a></div>
       </div>
       <div class="hero-foot wrap">
         <a href="#media" class="scroll"><svg aria-hidden="true"><use href="#arrow"/></svg>Combat footage</a>
@@ -153,6 +154,10 @@
         </div>
       </div>
     </section>
+    <aside id="metrics" class="wrap audience" aria-label="Optional analytics" hidden>
+      <p>Help us see which gameplay clips and features interest players? PostHog measures visits and interactions only if you agree. <button class="privacy-link">Privacy details</button></p>
+      <div><button data-choice="no">No thanks</button><button data-choice="yes">Allow analytics</button></div>
+    </aside>
     <section id="media" class="section" aria-labelledby="recording">
       <img class="window" src="flight-bay.webp" alt="" loading="lazy" width="1942" height="809">
       <div class="wrap recorder">
@@ -183,6 +188,10 @@
         </div>
       </div>
     </section>
+    <aside id="launch" class="wrap audience" aria-label="Launch notification" hidden>
+      <p><strong>Get the launch alert</strong>Sign up on Kit, then confirm by email. We’ll send one alert when Grim Nova launches. Unsubscribe anytime.</p>
+      <a class="btn primary" rel="noreferrer">Notify me at launch</a>
+    </aside>
     <section id="journal" class="section" aria-labelledby="journal-title">
       <div class="wrap">
         <div class="kicker"><i></i>Development news &nbsp; / &nbsp; December 2026</div>
@@ -421,8 +430,18 @@
   <footer><div class="wrap">
     <div class="copyright"><svg aria-hidden="true"><use href="#star"/></svg>© 2026 Grim Nova</div>
     <a href="#faq">FAQ</a>
+    <button class="privacy-link" hidden>Privacy</button>
     <a href="#overview">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </div></footer>
+  <dialog id="privacy" aria-labelledby="privacy-title">
+    <form method="dialog"><button>Close</button></form>
+    <h2 id="privacy-title">Privacy</h2>
+    <p>GitHub Pages hosts this site and may log network information such as your IP address.</p>
+    <p id="kit-info" hidden>Launch alerts open a form hosted by Kit. Kit processes your email for confirmation and the launch announcement. Unsubscribe using the link in the email.</p>
+    <p id="metrics-info" hidden>With your permission, PostHog receives a random ID for this page load, referral category, screen size category, gameplay playback, feature interactions and launch link activity. Like any network request, this exposes your IP address to the service. We don’t send email addresses or record sessions. Your choice is saved in this browser. Turning analytics off stops future events.</p>
+    <p id="metrics-status" aria-live="polite">Optional analytics are off.</p>
+    <div id="preferences" hidden><button data-choice="no">Turn off</button><button data-choice="yes">Allow analytics</button></div>
+  </dialog>
   <dialog id="frame-view" aria-labelledby="frame-name">
     <div class="frame-controls"><strong id="frame-name" aria-live="polite"></strong><button aria-label="Close screenshot" autofocus>Close</button></div>
     <a class="full-frame" aria-label="Open original size screenshot" target="_blank" rel="noopener"><img alt=""></a>
