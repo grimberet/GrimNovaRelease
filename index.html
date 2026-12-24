@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Grim Nova — Supercarrier Combat &amp; Customization</title>
-  <meta name="description" content="Command a rebel supercarrier. Mix ammunition across your batteries, balance reactor power and launch fighter squadrons through a blockade. Watch Alpha 59.1 gameplay.">
+  <meta name="description" content="Command a rebel supercarrier. Fit missile racks and point defense, balance reactor power and launch fighter squadrons. Watch combat and explore the carrier arsenal.">
   <meta name="theme-color" content="#070c10">
   <meta property="og:title" content="Grim Nova — Supercarrier Combat">
-  <meta property="og:description" content="Command a rebel supercarrier. Mix ammunition across your batteries, balance reactor power and launch fighter squadrons through a blockade. Watch Alpha 59.1 gameplay.">
+  <meta property="og:description" content="Command a rebel supercarrier. Fit missile racks and point defense, balance reactor power and launch fighter squadrons. Watch combat and explore the carrier arsenal.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://grimnova.com/">
   <meta property="og:image" content="https://grimnova.com/vesper-run.jpg?v=4">
@@ -22,8 +22,8 @@
   <link rel="preload" as="font" href="SpaceGrotesk_700Bold.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="DMMono_400Regular.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="BarlowCondensed_700Bold.woff" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="site.css?v=591b">
-  <script defer src="site.js?v=591b"></script>
+  <link rel="stylesheet" href="site.css?v=592c">
+  <script defer src="site.js?v=592c"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -84,11 +84,10 @@
         <a href="#overview" aria-current="location">Overview</a>
         <a href="#media">Gameplay</a>
         <a href="#journal">Journal</a>
+        <a href="#fleet">Fleet</a>
         <a href="#mission">Mission</a>
         <a href="#crew">Crew</a>
         <a href="#workshop">Deck 12</a>
-        <a href="#fleet">Fleet</a>
-        <a href="#archive">Archive</a>
       </nav>
       <div class="utilities">
         <button class="sound" aria-pressed="false" aria-label="Bridge ambience" title="Toggle bridge ambience">
@@ -127,22 +126,21 @@
             </g>
           </svg>
         </h1>
-        <p class="stakes">Command a rebel supercarrier. Customize your gun batteries, reroute power and launch fighter squadrons. Turn the whole ship to aim your railgun.</p>
+        <p class="stakes">Command a rebel supercarrier. Fit missile racks and point defense. Reroute power and launch fighter squadrons. Turn the whole ship to aim your railgun.</p>
         <div class="actions">
-          <button class="reel" data-clip="carrier-command" aria-haspopup="dialog" aria-label="Watch Alpha 59.1 gameplay, 47 seconds">
+          <a href="command-591.mp4" class="reel" data-clip="carrier-command" aria-haspopup="dialog" aria-label="Watch Alpha 59.1 gameplay, 47 seconds">
             <span class="flash" aria-hidden="true">
               <img src="carrier-command.webp" alt="" width="450" height="900">
-              <video id="burst" preload="none" playsinline muted disablepictureinpicture></video>
               <svg><use href="#play"/></svg>
             </span>
-            <span>Watch gameplay<small>59.1 · 00:47</small></span>
-          </button>
+            <span>Watch gameplay<small>00:47</small></span>
+          </a>
           <a class="btn primary" href="#fleet">Explore fleet<svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
-        <div class="release">PC &amp; Android <i></i> In development <i></i> <a href="#journal">Alpha 59.1</a></div>
+        <div class="release">PC &amp; Android <i></i> In development <i></i> <a href="#journal">Alpha 59.2</a></div>
       </div>
       <div class="hero-foot wrap">
-        <a href="#media" class="scroll"><svg aria-hidden="true"><use href="#arrow"/></svg>Inside Alpha 59.1</a>
+        <a href="#media" class="scroll"><svg aria-hidden="true"><use href="#arrow"/></svg>Combat footage</a>
         <div class="slider" role="group" aria-label="Carrier artwork">
           <div class="slide-info" aria-atomic="true" aria-live="polite">
             <span class="counter"><b>01</b> / 03</span>
@@ -161,26 +159,26 @@
         <div class="intro">
           <div class="kicker"><i></i>Gameplay &nbsp; / &nbsp; Alpha 59.1</div>
           <h2 id="recording">Carrier Command</h2>
-          <p>Thread a gap in the blockade, then head down to the flight deck of Nemesis. Expand the hangar, embark Charlie and time the handover while Bravo stays on patrol.</p>
+          <p>Break through a barrage, expand the hangar on Nemesis and launch a relief flight while Bravo stays on patrol.</p>
         </div>
-        <button class="monitor" data-clip="carrier-command" aria-haspopup="dialog" aria-label="Play Carrier Command, 47 seconds">
+        <a href="command-591.mp4" class="monitor" data-clip="carrier-command" aria-haspopup="dialog" aria-label="Play Carrier Command, 47 seconds">
           <span class="feed">
             <img src="carrier-command.webp" alt="A carrier under fire between two columns of incoming shells." width="450" height="900" loading="lazy">
             <span class="play-ring"><svg aria-hidden="true"><use href="#play"/></svg></span>
           </span>
           <span class="monitor-foot"><span>Gameplay highlights</span><span>00:47</span></span>
-        </button>
+        </a>
         <div class="cues">
           <div class="caption">Jump to a scene</div>
           <div class="cue-list" role="group" aria-label="Carrier Command chapters">
-            <button data-clip="carrier-command" data-cue="0"><span>00:00</span>Under fire<svg aria-hidden="true"><use href="#play"/></svg></button>
-            <button data-clip="carrier-command" data-cue="1"><span>00:04</span>Line up the railgun<svg aria-hidden="true"><use href="#play"/></svg></button>
-            <button data-clip="carrier-command" data-cue="2"><span>00:10</span>To the flight deck<svg aria-hidden="true"><use href="#play"/></svg></button>
-            <button data-clip="carrier-command" data-cue="3"><span>00:13</span>Expand the hangar<svg aria-hidden="true"><use href="#play"/></svg></button>
-            <button data-clip="carrier-command" data-cue="4"><span>00:23</span>Back on the bridge<svg aria-hidden="true"><use href="#play"/></svg></button>
-            <button data-clip="carrier-command" data-cue="5"><span>00:26</span>Recall Alpha<svg aria-hidden="true"><use href="#play"/></svg></button>
-            <button data-clip="carrier-command" data-cue="6"><span>00:32</span>Launch Charlie<svg aria-hidden="true"><use href="#play"/></svg></button>
-            <button data-clip="carrier-command" data-cue="7"><span>00:38</span>Broadside<svg aria-hidden="true"><use href="#play"/></svg></button>
+            <a href="command-591.mp4#t=0" data-clip="carrier-command" data-cue="0"><span>00:00</span>Under fire<svg aria-hidden="true"><use href="#play"/></svg></a>
+            <a href="command-591.mp4#t=4" data-clip="carrier-command" data-cue="1"><span>00:04</span>Line up the railgun<svg aria-hidden="true"><use href="#play"/></svg></a>
+            <a href="command-591.mp4#t=10" data-clip="carrier-command" data-cue="2"><span>00:10</span>To the flight deck<svg aria-hidden="true"><use href="#play"/></svg></a>
+            <a href="command-591.mp4#t=13" data-clip="carrier-command" data-cue="3"><span>00:13</span>Expand the hangar<svg aria-hidden="true"><use href="#play"/></svg></a>
+            <a href="command-591.mp4#t=23" data-clip="carrier-command" data-cue="4"><span>00:23</span>Back on the bridge<svg aria-hidden="true"><use href="#play"/></svg></a>
+            <a href="command-591.mp4#t=26" data-clip="carrier-command" data-cue="5"><span>00:26</span>Recall Alpha<svg aria-hidden="true"><use href="#play"/></svg></a>
+            <a href="command-591.mp4#t=32" data-clip="carrier-command" data-cue="6"><span>00:32</span>Launch Charlie<svg aria-hidden="true"><use href="#play"/></svg></a>
+            <a href="command-591.mp4#t=38" data-clip="carrier-command" data-cue="7"><span>00:38</span>Broadside<svg aria-hidden="true"><use href="#play"/></svg></a>
           </div>
         </div>
       </div>
@@ -191,29 +189,104 @@
         <h2 id="journal-title">Shipyard Journal</h2>
         <article class="dispatch-grid">
           <div>
-            <div class="caption">Alpha 59.1 &nbsp; / &nbsp; Squadron operations</div>
-            <h3>Charlie takes the watch</h3>
-            <p>Alpha is coming home. Bravo is still out there. On the deck of Nemesis, two relief fighters are waiting for a clear rail.</p>
-            <p>Expand the hangar and you can carry a third squadron. With standard flight control, only two can fly at once. Recall Alpha and Charlie has to wait until the last aircraft lands and the deck crew clears the strip.</p>
-            <p>In this run, Charlie gets airborne while A-13 is still on the bench. Upgrade Flight Ops Control and all three groups can patrol together. They still share one strip and one repair bench.</p>
-            <a class="journal-link" href="#crew">Meet the bridge crew <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <div class="caption">Alpha 59.2 &nbsp; / &nbsp; Carrier arsenal</div>
+            <h3>Arm the port side</h3>
+            <p>A launcher gives you another shot at a passing escort. A point-defense gun can intercept the salvo coming back. There’s one socket left on the port side.</p>
+            <p>Pick a mount on the hull and check its firing arc. Test the new loadout against the one you already fly before you spend a credit.</p>
+            <p>Back in port, fit a recovered launcher to starboard or leave it in the locker. Each weapon keeps its own service history.</p>
+            <a class="journal-link" href="#fleet">Compare the carriers <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
           <div>
             <div class="frames">
-              <a href="flight-0048.webp"><img loading="lazy" width="450" height="900" src="flight-0048.webp" alt="Deck crew beside a fighter in the Flight Line hangar."><span>On the apron</span></a>
-              <a href="flight-0360.webp"><img loading="lazy" width="450" height="900" src="flight-0360.webp" alt="Alpha and Bravo on patrol with Charlie waiting in Flight Line."><span>Awaiting a slot</span></a>
-              <a href="flight-0516.webp"><img loading="lazy" width="450" height="900" src="flight-0516.webp" alt="Fighters around Nemesis as Charlie joins the patrol."><span>Relief arrives</span></a>
-              <a href="flight-0576.webp"><img loading="lazy" width="450" height="900" src="flight-0576.webp" alt="A-13 under repair while both Charlie fighters patrol."><span>Back on the bench</span></a>
+              <a href="arsenal-0096.webp"><img loading="lazy" width="450" height="900" src="arsenal-0096.webp" alt="Vale point defense selected on the port side of the carrier."><span>Point defense</span></a>
+              <a href="arsenal-0156.webp"><img loading="lazy" width="450" height="900" src="arsenal-0156.webp" alt="A Vale 4 rack in the port fitting plan."><span>Missile rack</span></a>
+              <a href="arsenal-0408.webp"><img loading="lazy" width="450" height="900" src="arsenal-0408.webp" alt="Nemesis intercepting fire on the port side."><span>Interception</span></a>
+              <a href="arsenal-0960.webp"><img loading="lazy" width="450" height="900" src="arsenal-0960.webp" alt="Vale 4 selected on the starboard side in the arsenal."><span>Starboard refit</span></a>
             </div>
-            <p class="credit">Staged gameplay on Linux · Alpha 59.1<br>Open a frame, then tap it again for full size.</p>
+            <p class="credit">Staged gameplay on Linux · Alpha 59.2<br>Open a frame, then tap it again for full size.</p>
           </div>
         </article>
-        <div class="caption log-title">Previous updates</div>
-        <div class="log">
-          <details><summary><span>Alpha 59</span>Seventh bay</summary><p>Fit a reserve cradle and walk past B-23 to meet R-07. Keep the spare fresh or send it out to split a long patrol. Its hours and wear follow it back to the yard.</p></details>
-          <details><summary><span>Alpha 58</span>Reactor budget</summary><p>Try a second shield array alongside Bravo. Engineering now shows where the power runs short before you commit to a refit.</p></details>
-          <details><summary><span>Alpha 57.1</span>Patrol formations</summary><p>Watch the bombers turn together off the flank. When one comes home early, look for the gap it leaves in the V.</p></details>
-          <details><summary><span>Alpha 57</span>Battery groups</summary><p>Fit three Longshots and a Canister gun to port. Turn the bow and watch the guns reach their stops one by one. That last barrel can still catch a missile.</p></details>
+        <details class="last-watch"><summary>Squadron operations · Alpha 59.1</summary>
+          <p>Expand the hangar on Nemesis to carry Charlie in reserve. Recall Alpha and the relief fighters can take off once the rail clears. Upgrade Flight Ops Control to fly all three groups together.</p>
+          <a href="command-591.mp4#t=32" data-clip="carrier-command" data-cue="6">Watch Charlie launch</a>
+        </details>
+      </div>
+    </section>
+    <section id="fleet" class="section">
+      <div class="wrap">
+        <div class="kicker"><i></i>Three starting hulls</div>
+        <div class="row">
+          <h2>The rebel fleet</h2>
+          <div class="choices ships" role="group" aria-label="Select a carrier">
+            <button aria-pressed="true">Judgement</button><button aria-pressed="false">Nemesis</button><button aria-pressed="false">Leviathan</button>
+          </div>
+        </div>
+        <p class="kit">Judgement starts with a workshop, Nemesis with a second squadron and Leviathan with extra shields. All three have access to the full arsenal.</p>
+        <div class="ship-grid">
+          <div class="viewer">
+            <div class="diagram" role="group" aria-label="Carrier viewer">
+              <svg class="compass" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+                <g stroke="currentColor">
+                  <circle cx="180" cy="180" r="169" stroke-dasharray="1 3.4244" stroke-width="6"/>
+                  <circle cx="180" cy="180" r="159" stroke-dasharray="2 39.626" stroke-width="11"/>
+                  <circle cx="180" cy="180" r="149" stroke-width=".7"/>
+                  <path d="M180 0v48M180 312v48M0 180h48M312 180h48"/>
+                </g>
+                <path stroke="#f4432a" stroke-width="3" d="M180 11a169 169 0 0 1 119.5 49.5"/>
+                <path fill="#f4432a" d="M174 1h12l-6 9z"/>
+              </svg>
+              <span class="degrees" aria-hidden="true"></span>
+              <canvas class="spin-frame" width="768" height="398" aria-hidden="true"></canvas>
+              <img id="hull" draggable="false" loading="lazy" src="judgement-front.webp" width="1250" height="612" alt="Judgement seen from the bow">
+              <span class="spin-hint" aria-live="polite">Drag to rotate</span>
+            </div>
+            <div class="choices angles" role="group" aria-label="Select viewing angle">
+              <button aria-pressed="true">Bow</button><button aria-pressed="false">Overhead</button><button aria-pressed="false">Stern</button>
+              <button class="spin" aria-pressed="false" aria-label="360° rotation">360°</button>
+            </div>
+            <div class="rotate-controls" hidden>
+              <button aria-label="Rotate left"><svg aria-hidden="true"><use href="#left"/></svg></button>
+              <input id="bearing" aria-label="Rotate carrier" type="range" value="0" min="0" max="47" step="1">
+              <button aria-label="Rotate right"><svg class="flip" aria-hidden="true"><use href="#left"/></svg></button>
+            </div>
+          </div>
+          <div class="spec">
+            <div aria-live="polite" aria-atomic="true">
+              <span id="role">Precision &nbsp; / &nbsp; Railgun</span>
+              <h3 id="ship-name">Judgement</h3>
+              <p id="description">A railgun runs the length of the hull. Line up a relay behind an escort and one round can take them both. Cut thrust and let the ship drift while you turn the bow for the next shot.</p>
+            </div>
+            <button id="in-orbit" class="sample" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#arrow"/></svg>View in orbit</button>
+            <button id="weapon" class="sample" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#wave"/></svg><span>Hear the spinal gun</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap fittings">
+        <div>
+          <div class="kicker"><i></i>Engineering &nbsp; / &nbsp; Bay 02</div>
+          <h3>Choose a service bay</h3>
+          <a class="journal-link" href="#journal">Inspect the arsenal <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div>
+          <div class="choices bay-options" role="group" aria-label="Compare Bay 02 modules">
+            <button aria-pressed="true">Bravo</button><button aria-pressed="false">Shield bank</button><button aria-pressed="false">Workshop</button>
+          </div>
+          <div class="module">
+            <svg viewBox="0 0 128 80" aria-hidden="true" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="2">
+              <path d="M4 28V6h21m78 0h21v22M4 52v22h21m78 0h21V52" opacity=".35"/>
+              <g class="tracks"><path d="M16 23h96v9H16zm0 25h96v9H16zM24 32v16m80-16v16"/>
+                <path d="M39 20l7 7-7 8m15-15 7 7-7 8M39 45l7 7-7 8m15-15 7 7-7 8" stroke="#fe765c" stroke-width="3"/></g>
+              <g class="cells">
+                <path d="M18 23h92v34H18zM41 23v34m23-34v34m23-34v34"/>
+                <path d="M26 30v20m7-20v20m16-20v20m7-20v20m16-20v20m7-20v20m16-20v20m7-20v20" stroke="#fe765c" stroke-width="3"/>
+              </g>
+              <g class="gantry"><path d="M20 63V17h88v46m-80 0V26h72v37M12 63h104M42 63V50h44v13M38 17l9 9 9-9 9 9 9-9 9 9"/>
+                <path d="M64 26v10q8 8-2 9l-4-4M53 29h22" stroke="#fe765c" stroke-width="3"/></g>
+            </svg>
+            <p id="fit" role="status">Embark Bravo alongside Alpha. Two groups can fly together, but they share the same launch rail and repair bench.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -277,10 +350,6 @@
         <div class="crew-heading">
           <h2 id="orders-title">The bridge crew</h2>
           <p>Tap a console to issue standing orders. Walk over to talk. Follow Ross off the bridge and you might find her by the hangar, folding a work order.</p>
-          <button data-clip="command-watch" class="night" aria-haspopup="dialog">
-            <span class="play-ring"><svg aria-hidden="true"><use href="#play"/></svg></span>
-            <span>Watch the crew<small>v0.15.1 &nbsp; · &nbsp; 01:00</small></span>
-          </button>
         </div>
         <div class="caption pick">Choose an officer on watch</div>
         <div class="roster" role="group" aria-label="Select an officer">
@@ -293,7 +362,7 @@
             <div class="caption" id="speaker">Cmdr. Imani Ross &nbsp; / &nbsp; Flight Ops</div>
             <p id="duty">Ross checks the hangar queue. Down in the Foundry, Moira recognizes the aircraft she cleared yesterday. It’s back with the same fault.</p>
             <blockquote id="message">“The new pilots still write their names on the canopy. Makes my job harder. How hard do you want me to push them?”</blockquote>
-            <a class="journal-link" id="connection" href="#journal">See Charlie take the watch</a>
+            <a class="journal-link" id="connection" href="#media">See Charlie take the watch</a>
           </div>
           <div class="order-options">
             <div class="caption" id="sys-name">Sortie tempo</div>
@@ -310,7 +379,6 @@
         </div>
         <div class="order-note">
           <span>Interactive scene · Standard equipment · Orders stay on this page.</span>
-          <button id="order-film" data-clip="night-watch" data-cue="5"><svg aria-hidden="true"><use href="#play"/></svg><span>Archive · Ross’s orders</span></button>
         </div>
       </div>
     </section>
@@ -320,14 +388,8 @@
           <div class="kicker"><i></i>Deck 12 &nbsp; / &nbsp; Coolant</div>
           <h2 id="work-title">One coil left</h2>
           <p>Pike brought Duval coffee at shift change. Hours later, she hasn’t touched it. Every time the shields take a hit, her pump draws air.</p>
-          <p>Duval has enough tubing for one fix. Which would have saved you on the last crossing?</p>
+          <p>Duval has enough tubing for one fix. Do you need shields back sooner or more charge between hits?</p>
         </div>
-        <figure class="work-still">
-          <button data-clip="air-in-the-line" data-cue="4" aria-label="Watch Duval in Coolant at 28 seconds">
-            <img loading="lazy" src="coolant.webp" alt="Duval and the captain beside the shield pump on Deck 12." width="540" height="1200">
-            <span><svg aria-hidden="true"><use href="#play"/></svg>Meet Duval &nbsp; 00:28</span>
-          </button>
-        </figure>
         <div class="work-orders">
           <div class="caption">Try a workshop order</div>
           <div class="orders" role="group" aria-label="Choose a repair">
@@ -341,131 +403,16 @@
         </div>
       </div>
     </section>
-    <section id="fleet" class="section">
-      <div class="wrap">
-        <div class="kicker"><i></i>Three starting hulls</div>
-        <div class="row">
-          <h2>The rebel fleet</h2>
-          <div class="choices ships" role="group" aria-label="Select a carrier">
-            <button aria-pressed="true">Judgement</button><button aria-pressed="false">Nemesis</button><button aria-pressed="false">Leviathan</button>
-          </div>
-        </div>
-        <p class="kit">Inspect the three base hulls. Each starts with different equipment, but all three can fit the same kit between crossings.</p>
-        <div class="ship-grid">
-          <div class="viewer">
-            <div class="diagram" role="group" aria-label="Carrier viewer">
-              <svg class="compass" viewBox="0 0 360 360" fill="none" aria-hidden="true">
-                <g stroke="currentColor">
-                  <circle cx="180" cy="180" r="169" stroke-dasharray="1 3.4244" stroke-width="6"/>
-                  <circle cx="180" cy="180" r="159" stroke-dasharray="2 39.626" stroke-width="11"/>
-                  <circle cx="180" cy="180" r="149" stroke-width=".7"/>
-                  <path d="M180 0v48M180 312v48M0 180h48M312 180h48"/>
-                </g>
-                <path stroke="#f4432a" stroke-width="3" d="M180 11a169 169 0 0 1 119.5 49.5"/>
-                <path fill="#f4432a" d="M174 1h12l-6 9z"/>
-              </svg>
-              <span class="degrees" aria-hidden="true"></span>
-              <canvas class="spin-frame" width="768" height="398" aria-hidden="true"></canvas>
-              <img id="hull" draggable="false" loading="lazy" src="judgement-front.webp" width="1250" height="612" alt="Judgement seen from the bow">
-              <span class="spin-hint" aria-live="polite">Drag to rotate</span>
-            </div>
-            <div class="choices angles" role="group" aria-label="Select viewing angle">
-              <button aria-pressed="true">Bow</button><button aria-pressed="false">Overhead</button><button aria-pressed="false">Stern</button>
-              <button class="spin" aria-pressed="false" aria-label="360° rotation">360°</button>
-            </div>
-            <div class="rotate-controls" hidden>
-              <button aria-label="Rotate left"><svg aria-hidden="true"><use href="#left"/></svg></button>
-              <input id="bearing" aria-label="Rotate carrier" type="range" value="0" min="0" max="47" step="1">
-              <button aria-label="Rotate right"><svg class="flip" aria-hidden="true"><use href="#left"/></svg></button>
-            </div>
-          </div>
-          <div class="spec">
-            <div aria-live="polite" aria-atomic="true">
-              <span id="role">Precision &nbsp; / &nbsp; Railgun</span>
-              <h3 id="ship-name">Judgement</h3>
-              <p id="description">A railgun runs the length of the hull. Line up a relay behind an escort and one round can take them both. Cut thrust and let the ship drift while you turn the bow for the next shot.</p>
-            </div>
-            <button id="in-orbit" class="sample" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#arrow"/></svg>View in orbit</button>
-            <button id="weapon" class="sample" aria-pressed="false">
-              <svg aria-hidden="true"><use href="#wave"/></svg><span>Hear the spinal gun</span>
-            </button>
-          </div>
-        </div>
-      </div>
-      <div class="wrap fittings">
-        <div>
-          <div class="kicker"><i></i>Engineering &nbsp; / &nbsp; Bay 02</div>
-          <h3>Compare service modules</h3>
-          <button class="sample" data-clip="air-in-the-line" data-cue="3"><svg aria-hidden="true"><use href="#play"/></svg>See the refit</button>
-        </div>
-        <div>
-          <div class="choices bay-options" role="group" aria-label="Compare Bay 02 modules">
-            <button aria-pressed="true">Bravo</button><button aria-pressed="false">Shield bank</button><button aria-pressed="false">Workshop</button>
-          </div>
-          <div class="module">
-            <svg viewBox="0 0 128 80" aria-hidden="true" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="2">
-              <path d="M4 28V6h21m78 0h21v22M4 52v22h21m78 0h21V52" opacity=".35"/>
-              <g class="tracks"><path d="M16 23h96v9H16zm0 25h96v9H16zM24 32v16m80-16v16"/>
-                <path d="M39 20l7 7-7 8m15-15 7 7-7 8M39 45l7 7-7 8m15-15 7 7-7 8" stroke="#fe765c" stroke-width="3"/></g>
-              <g class="cells">
-                <path d="M18 23h92v34H18zM41 23v34m23-34v34m23-34v34"/>
-                <path d="M26 30v20m7-20v20m16-20v20m7-20v20m16-20v20m7-20v20m16-20v20m7-20v20" stroke="#fe765c" stroke-width="3"/>
-              </g>
-              <g class="gantry"><path d="M20 63V17h88v46m-80 0V26h72v37M12 63h104M42 63V50h44v13M38 17l9 9 9-9 9 9 9-9 9 9"/>
-                <path d="M64 26v10q8 8-2 9l-4-4M53 29h22" stroke="#fe765c" stroke-width="3"/></g>
-            </svg>
-            <p id="fit" role="status">Launch tracks run down both flanks. A second squadron joins Alpha and you decide which wing flies first.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="archive" class="section" aria-labelledby="archive-title">
-      <img class="hangar" src="kite.webp" alt="" width="1860" height="846" loading="lazy">
-      <div class="wrap">
-        <div class="kicker"><i></i>Flight archive</div>
-        <h2 id="archive-title">Earlier footage</h2>
-        <div class="gallery">
-          <button data-clip="air-in-the-line">
-            <span class="thumb"><img src="air-in-the-line.webp" alt="" loading="lazy"><svg aria-hidden="true"><use href="#play"/></svg><small>01:00</small></span>
-            <span>Air in the Line</span><span class="film-type">Build 22 · v0.16.0</span>
-          </button>
-          <button data-clip="command-watch">
-            <span class="thumb"><img src="command-watch.webp" alt="" loading="lazy"><svg aria-hidden="true"><use href="#play"/></svg><small>01:00</small></span>
-            <span>Command Watch</span><span class="film-type">v0.15.1 · The Foundry</span>
-          </button>
-          <button data-clip="crossfire">
-            <span class="thumb"><img src="crossfire.webp" alt="" loading="lazy"><svg aria-hidden="true"><use href="#play"/></svg><small>00:57</small></span>
-            <span>Crossfire</span><span class="film-type">v0.8.1 · Convoy rescue</span>
-          </button>
-          <button data-clip="night-watch">
-            <span class="thumb"><img src="night-watch.webp" alt="" loading="lazy"><svg aria-hidden="true"><use href="#play"/></svg><small>00:48</small></span>
-            <span>Night Watch</span><span class="film-type">v0.7.0 · Maintenance</span>
-          </button>
-          <button data-clip="deck">
-            <span class="thumb"><img src="deck.webp" alt="" loading="lazy"><svg aria-hidden="true"><use href="#play"/></svg><small>00:20</small></span>
-            <span>Aboard Judgement</span><span class="film-type">v0.5.0 · Silent</span>
-          </button>
-          <button data-clip="vesper">
-            <span class="thumb"><img src="vesper.webp?v=3" alt="" loading="lazy"><svg aria-hidden="true"><use href="#play"/></svg><small>00:21</small></span>
-            <span>The Vesper Run</span><span class="film-type">Combat trailer</span>
-          </button>
-          <button data-clip="blockade">
-            <span class="thumb"><img src="blockade.webp?v=3" alt="" loading="lazy"><svg aria-hidden="true"><use href="#play"/></svg><small>00:28</small></span>
-            <span>Meet the blockade fleet</span><span class="film-type">Enemy encounters</span>
-          </button>
-        </div>
-      </div>
-    </section>
     <section id="faq" class="section">
       <div class="wrap two">
         <div><div class="kicker"><i></i>FAQ</div><h2>Flight notes</h2></div>
         <div class="questions">
-          <details open><summary>Can I play Grim Nova?</summary><p>The public playtest is closed. Read the <a href="#journal">Shipyard Journal</a>, <a href="#media">watch Alpha 59.1 gameplay</a> and <a href="#crew">try the crew’s standing orders</a> here in your browser.</p></details>
-          <details><summary>Which platforms are planned?</summary><p>Grim Nova is in development for PC and Android. Carrier Command combines a combat run and a staged flight deck demonstration captured on Linux. Earlier builds are in the <a href="#archive">flight archive</a>.</p></details>
-          <details><summary>How far do I have to walk?</summary><p>You can launch straight from the bridge. The express lift takes you to a department or even a specific fighter. Take the long way through Deck 12’s 18 connected work areas to meet the watch. At the Memorial, blue rings mark arrivals and amber bars mark losses.</p></details>
+          <details open><summary>Can I play Grim Nova?</summary><p>The public playtest is closed. Read the <a href="#journal">Shipyard Journal</a>, <a href="#media">watch combat footage</a> and <a href="#crew">try the crew’s standing orders</a> here in your browser.</p></details>
+          <details><summary>Which platforms are planned?</summary><p>Grim Nova is in development for PC and Android. Carrier Command combines a combat run and a staged flight deck demonstration captured on Linux.</p></details>
+          <details><summary>Can I change my loadout?</summary><p>At the dock, select a weapon mount, compare firing arcs and test the draft before buying. Replaced weapons go into your locker. You can fit them again later.</p></details>
           <details><summary>Is there a shorter crossing?</summary><p>Relief Lane has two blockade lines. The full Vesper Run has five. Use Drill to practice the helm and railgun without changing your record.</p></details>
           <details><summary>Is this a single-player game?</summary><p>Yes. Grim Nova runs offline and saves your pilot record on the device.</p></details>
-          <details><summary>What carries over between runs?</summary><p>Dock at Vesper to bank your credits. Pay for repairs or upgrade your carrier. The station can cover a repair bill, but you’ll need to repay the debt before buying upgrades.</p></details>
+          <details><summary>What carries over between runs?</summary><p>Your weapons, upgrades and aircraft service records stay with your carrier. A damaged fighter can still be waiting at the bench when you need it for the next run.</p></details>
           <details><summary>Can I pilot all three carriers?</summary><p>Yes. Each additional carrier has its own pilot, equipment and hold. You can inspect all three in the <a href="#fleet">fleet viewer</a>.</p></details>
         </div>
       </div>
@@ -494,12 +441,16 @@
     </div>
   </dialog>
   <dialog id="player" class="portrait" aria-labelledby="clip-name">
-    <div class="player-head"><h2 id="clip-name">The Vesper Run</h2><button class="square" aria-label="Close video" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div class="player-head"><h2 id="clip-name">Carrier Command</h2><button class="square" aria-label="Close video" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
     <video playsinline controls preload="none" aria-labelledby="clip-name" aria-describedby="clip-info"></video>
     <div class="scrub" hidden>
       <label for="jump">Scene</label><select id="jump" aria-label="Jump to a scene"></select>
     </div>
-    <p id="clip-info"></p>
+    <div class="video-help">
+      <span id="clip-info" role="status"></span>
+      <a href="command-591.mp4" target="_blank" rel="noopener">Open MP4</a>
+      <a href="command-591.webm" target="_blank" rel="noopener">Open WebM</a>
+    </div>
   </dialog>
   <audio id="ambience" src="bridge.mp3" preload="none" loop></audio>
   <audio id="effect" preload="none"></audio>

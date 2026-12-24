@@ -11,12 +11,12 @@ const ships = [
     sound: 'rail', cue: 'Hear the spinal gun'
   },
   {
-    name: 'Nemesis', status: 'Swarm  /  Two squadrons',
+    name: 'Nemesis', status: 'Flight operations  /  Two squadrons',
     text: 'A deep launch channel cuts through the bow. Nemesis starts with two squadrons and a flight director. Expand storage to carry Charlie as relief. Upgrade Flight Ops Control to fly all three squadrons together.',
     sound: 'wing_launch', cue: 'Hear a fighter launch'
   },
   {
-    name: 'Leviathan', status: 'Bruiser  /  Heavy armor',
+    name: 'Leviathan', status: 'Broadside  /  Heavy armor',
     text: 'Leviathan starts with heavier armor and faster broadside reloads. Bring the ship alongside a patrol and let the entire broadside fire at once.',
     sound: 'broadside', cue: 'Hear the broadside'
   }
@@ -34,28 +34,6 @@ const clips = {
     [32, 'Launch Charlie'],
     [38, 'Broadside']
   ]],
-  'air-in-the-line': ['Air in the Line', 'Desktop capture · v0.16.0 · Build 22', [
-    [0, 'On the bridge'], [5.6, 'Ross at Flight Ops'], [10.3, 'Three carriers'],
-    [17.45, 'Refitting Bay 02'], [27.75, 'Duval’s shield loop'],
-    [43.6, 'Railgun drill'], [50, 'The Vesper Run']
-  ]],
-  'command-watch': ['Command Watch', 'Desktop capture · v0.15.1 · Build 21', [
-    [0, 'The bridge'], [4.5, 'Pike at Power'], [9.6, 'Flight line'], [15.95, 'The hangar'],
-    [27.1, 'The Foundry'], [41.85, 'Convoy under fire']
-  ]],
-  crossfire: ['Crossfire', 'Gameplay preview · v0.8.1 · Build 11', [
-    [0, 'Battery line'], [6.9, 'Kite’s distress call'], [17.85, 'Finch under fire'],
-    [28.95, 'Warden’s railgun'], [38.75, 'Command bridge'], [42.49, 'Flight hangar'],
-    [51.45, 'Engineering']
-  ]],
-  'night-watch': ['Night Watch', 'Crew and maintenance · v0.7.0', [
-    [0, 'Departure'], [7.8, 'Flight line'], [21.65, 'Command bridge'], [24.4, 'Tactical · Vale'],
-    [27.85, 'Engineering · Pike'], [30.4, 'Air group · Ross'], [33.1, 'Hangar'],
-    [37.55, 'Aircraft log'], [43.75, 'Damage control']
-  ]],
-  vesper: ['The Vesper Run', 'Judgement breaks a relay, outruns the patrol and delivers 48 crates of medicine.'],
-  blockade: ['Meet the blockade fleet', 'Nine hostile classes guard the route, from the fast Shrike to the Warden and its moving field.'],
-  deck: ['Aboard Judgement', 'Set targets, route power and assign a flight wing. Silent footage from Android v0.5.0.']
 };
 
 const bar = $('.topbar');
@@ -129,7 +107,7 @@ function stopEffect() {
 listen(effect, 'ended', stopEffect);
 listen(document, 'visibilitychange', () => {
   if (document.hidden) {
-    burst.pause();
+
     stopEffect();
     video.pause();
   }
@@ -273,7 +251,7 @@ listen(sample, 'click', () => {
 });
 
 const jump = $('#jump');
-const burst = $('#burst');
+
 let cueList;
 let startingAt = 0;
 let buffering;
@@ -284,20 +262,47 @@ function selectScene() {
   while (active + 1 < cueList.length && video.currentTime >= cueList[active + 1][0]) active++;
   if (jump.selectedIndex !== active) jump.selectedIndex = active;
 }
-function fileLink() {
-  if (!player.open || !video.dataset.file) return;
-  const link = document.createElement('a');
-  link.href = video.dataset.file;
-  link.textContent = 'Open video file';
-  $('#clip-info').replaceChildren(link);
+const videoStatus = $('#clip-info');
+let watchdog;
+let alternate = false;
+function recoverVideo() {
+  if (!player.open) return;
+  clearTimeout(watchdog);
+  buffering?.abort();
+  buffering = null;
+  player.removeAttribute('aria-busy');
+  if (localMovie) URL.revokeObjectURL(localMovie);
+  localMovie = null;
+  if (alternate || !video.canPlayType('video/webm; codecs="vp9, opus"')) {
+    videoStatus.textContent = 'Try a direct link below.';
+    return;
+  }
+  alternate = true;
+  startingAt = startingAt || video.currentTime || 0;
+  videoStatus.textContent = 'Trying WebM…';
+  video.dataset.file = 'command-591.webm';
+  video.src = video.dataset.file;
+  playClip();
+}
+function watchLoad() {
+  clearTimeout(watchdog);
+  if (!player.open) return;
+  watchdog = setTimeout(() => {
+    if (player.open && (buffering || (!video.paused && video.readyState < 3))) recoverVideo();
+  }, 12000);
 }
 function playClip() {
   if (buffering) return;
+  watchLoad();
   video.play().catch(error => {
-    // The controls remain available if a browser requires another tap.
-    if (error.name === 'NotSupportedError') fileLink();
+    if (player.open && error.name === 'NotAllowedError') videoStatus.textContent = 'Tap play to start.';
   });
 }
+listen(video, 'waiting', watchLoad);
+listen(video, 'playing', () => {
+  clearTimeout(watchdog);
+  videoStatus.textContent = '';
+});
 // When a server ignores byte ranges the browser can report a zero-length
 // seekable range. Buffer only the recording the visitor asked to jump into.
 async function bufferRecording() {
@@ -307,6 +312,7 @@ async function bufferRecording() {
   // Release the initial stream before requesting the complete file.
   video.removeAttribute('src');
   video.load();
+  watchLoad();
   player.setAttribute('aria-busy', 'true');
   const info = $('#clip-info');
   const previous = info.textContent;
@@ -323,9 +329,8 @@ async function bufferRecording() {
     playClip();
   } catch (error) {
     if (request.signal.aborted) return;
-    startingAt = 0;
     buffering = null;
-    fileLink();
+    recoverVideo();
   } finally {
     if (!request.signal.aborted) player.removeAttribute('aria-busy');
   }
@@ -343,8 +348,6 @@ function seekClip(time) {
 }
 function openClip(key, cue = 0) {
   stopEffect();
-  burst.pause();
-  burst.classList.remove('playing');
   ambience.pause();
   const [name, info, scenes] = clips[key];
   cueList = scenes;
@@ -352,9 +355,9 @@ function openClip(key, cue = 0) {
   player.classList.toggle('tall', !!scenes || key === 'deck');
   player.classList.toggle('chaptered', !!scenes);
   player.classList.toggle('command-reel', key === 'carrier-command');
-  player.classList.toggle('full-height', ['air-in-the-line','command-watch'].includes(key));
+  alternate = false;
   $('#clip-name').textContent = name;
-  $('#clip-info').textContent = info;
+  videoStatus.textContent = 'Loading…';
   $('.scrub').hidden = !scenes;
   jump.replaceChildren();
   if (scenes) {
@@ -364,16 +367,16 @@ function openClip(key, cue = 0) {
     });
     jump.selectedIndex = cue;
   }
-  video.poster = key + '.webp' + (['vesper','blockade'].includes(key) ? '?v=3' : '');
-  video.dataset.file = key + '.mp4' + (key === 'vesper' ? '?v=3' : '');
-  video.src = video.dataset.file;
   player.showModal();
+  video.poster = 'carrier-command.webp';
+  video.dataset.file = 'command-591.mp4';
+  video.src = video.dataset.file;
   playClip();
 }
 listen(video, 'loadedmetadata', () => {
   if (startingAt) seekClip(startingAt);
 });
-listen(video, 'error', fileLink);
+listen(video, 'error', () => { if (video.error && video.hasAttribute('src')) recoverVideo(); });
 listen(video, 'timeupdate', selectScene);
 listen(jump, 'change', () => {
   seekClip(cueList[jump.selectedIndex][0]);
@@ -381,7 +384,11 @@ listen(jump, 'change', () => {
 });
 $$('[data-clip]').forEach(button => {
   button.setAttribute('aria-haspopup', 'dialog');
-  listen(button, 'click', () => openClip(button.dataset.clip, Number(button.dataset.cue || 0)));
+  listen(button, 'click', event => {
+    if (!player.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    openClip(button.dataset.clip, Number(button.dataset.cue || 0));
+    event.preventDefault();
+  });
 });
 listen($('#player button'), 'click', () => player.close());
 listen(player, 'click', event => {
@@ -390,6 +397,7 @@ listen(player, 'click', event => {
       event.clientY < box.top || event.clientY > box.bottom) player.close();
 });
 listen(player, 'close', () => {
+  clearTimeout(watchdog);
   buffering?.abort();
   buffering = null;
   player.removeAttribute('aria-busy');
@@ -458,17 +466,17 @@ function bindCarousel(element, prev, next, turn) {
 }
 bindCarousel(hero, '.prev', '.next', showCarrier);
 
-// Reproduce the trade-offs shown in the Night Watch officer screens locally.
+// Illustrate standing orders without promising fixed values across different fits.
 const officers = {
   ross: {
     duty: 'Ross checks the hangar queue. Down in the Foundry, Moira recognizes the aircraft she cleared yesterday. It’s back with the same fault.',
-    connection: ['#journal', 'See Charlie take the watch'],
+    connection: ['#media', 'See Charlie take the watch'],
     replies: ['Fast turns. Tell Moira to expect them back rough.', 'I’ll send two hands down to the Foundry.', 'Regular rotation. I’ll take the next watch.'],
     name: 'Cmdr. Imani Ross', job: 'Flight Ops', system: 'Sortie tempo',
     quote: 'The new pilots still write their names on the canopy. Makes my job harder. How hard do you want me to push them?',
     orders: [
-      ['Turn them around fast', 'Rearming takes 20% less time. Each flight adds 8 extra wear before engine tuning.'],
-      ['Give the shop more hands', 'Maintenance takes 35% less time. Rearming takes 15% longer.'],
+      ['Turn them around fast', 'Fighters rearm sooner and accumulate wear faster.'],
+      ['Give the shop more hands', 'More hands at the bench shorten repairs. Rearming takes longer.'],
       ['Keep the regular rotation', 'Standard rearm and maintenance times.']
     ]
   },
@@ -479,9 +487,9 @@ const officers = {
     name: 'Lt. Sera Vale', job: 'Tactical', system: 'Capacitor draw',
     quote: 'The clinic sent back a list of names. Every one of them made it to morning. I keep it under the gun plot.',
     orders: [
-      ['Charge the rail first', 'Railgun reloads take 15% less time. Pulse takes 26 seconds.'],
-      ['Keep Pulse ready', 'Pulse takes 16 seconds. Railgun reloads take 15% longer.'],
-      ['Keep the standard cycle', 'Standard railgun reload. Pulse takes 21 seconds.']
+      ['Charge the rail first', 'The railgun reloads sooner. Pulse takes longer to recharge.'],
+      ['Keep Pulse ready', 'Pulse comes back sooner at the cost of a slower railgun cycle.'],
+      ['Keep the standard cycle', 'Both systems keep their usual timing.']
     ]
   },
   pike: {
@@ -491,8 +499,8 @@ const officers = {
     name: 'Chief Oren Pike', job: 'Power', system: 'Stores allocation',
     quote: 'Those crates need power all the way in. I can strip two kits for shield coils. Or keep more steel for the patch crews.',
     orders: [
-      ['Wind extra shield coils', 'Gain 18 shield points. Give up two repair kits.'],
-      ['Pack the repair lockers', 'Carry two more repair kits. Lose 12 shield points.'],
+      ['Wind extra shield coils', 'Stronger shields leave two fewer kits for hull repairs.'],
+      ['Pack the repair lockers', 'Take two more repair kits at the cost of shield capacity.'],
       ['Leave stores as they are', 'Keep the reactor and repair bay settings.']
     ]
   }
@@ -519,8 +527,6 @@ function showOfficer(key) {
   $('#connection').href = member.connection[0];
   $('#connection').textContent = member.connection[1];
   $('#sys-name').textContent = member.system;
-  $('#order-film').dataset.cue = {vale: 3, pike: 4, ross: 5}[key];
-  $('#order-film span').textContent = 'Archive · ' + member.name.split(' ').pop() + '’s orders';
   orders.forEach((button, i) => { button.textContent = member.orders[i][0]; });
   giveOrder(currentOrders[key]);
 }
@@ -532,7 +538,7 @@ orders.forEach((button, i) => listen(button, 'click', () => {
     result.scrollIntoView({block: 'nearest'});
   }
 }));
-$$('.byline, .actions a').forEach(link => listen(link, 'click', () => {
+$$('.byline, .actions a[href="#fleet"]').forEach(link => listen(link, 'click', () => {
   const active = posters.findIndex(img => img.classList.contains('active'));
   showShip(showcase[active].index);
 }));
@@ -540,8 +546,8 @@ $$('.byline, .actions a').forEach(link => listen(link, 'click', () => {
 const fitChoices = $$('.bay-options button');
 const fitText = [
   $('#fit').textContent,
-  'Four cells on each flank add 24 shield points. The bank takes the space Bravo would use to launch.',
-  'Gantry cranes straddle the service cradles. Carry 10 repair kits instead of eight and use one every 18 seconds instead of 28.'
+  'Absorb a heavier opening salvo. The shield bank occupies the bay Bravo would use.',
+  'Carry two extra repair kits, shorten the wait between repairs and get fighters off the bench sooner.'
 ];
 fitChoices.forEach((button, index) => listen(button, 'click', () => {
   fitChoices.forEach((choice, i) => pressed(choice, i === index));
@@ -701,24 +707,3 @@ if (ctx && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
   listen(reduceMotion, 'change', refreshEffects);
 }
 
-// A single short, silent glimpse of combat. Full recordings are opt-in.
-if (!reduceMotion.matches && !navigator.connection?.saveData && 'IntersectionObserver' in window) {
-  const glance = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting || document.hidden || player.open || reduceMotion.matches) {
-      burst.pause();
-      return;
-    }
-    if (!burst.hasAttribute('src')) burst.src = 'salvo-591.mp4';
-    if (!burst.ended) burst.play().catch(() => {});
-  });
-  listen(burst, 'playing', () => burst.classList.add('playing'));
-  function hideBurst() {
-    glance.disconnect();
-    burst.classList.remove('playing');
-    burst.pause();
-  }
-  listen(burst, 'ended', hideBurst);
-  listen(burst, 'error', hideBurst);
-  listen(reduceMotion, 'change', hideBurst);
-  glance.observe(burst);
-}
