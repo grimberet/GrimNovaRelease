@@ -24,6 +24,16 @@ const ships = [
 const angles = ['front', 'top', 'rear'];
 const perspectives = ['seen from the bow', 'seen from above', 'seen from the stern'];
 const clips = {
+  'carrier-command': ['Carrier Command', 'Linux gameplay · Alpha 59.1 · Combat + staged flight demo', [
+    [0, 'Under fire'],
+    [4, 'Line up the railgun'],
+    [10, 'To the flight deck'],
+    [13, 'Expand the hangar'],
+    [23, 'Back on the bridge'],
+    [26, 'Recall Alpha'],
+    [32, 'Launch Charlie'],
+    [38, 'Broadside']
+  ]],
   'air-in-the-line': ['Air in the Line', 'Desktop capture · v0.16.0 · Build 22', [
     [0, 'On the bridge'], [5.6, 'Ross at Flight Ops'], [10.3, 'Three carriers'],
     [17.45, 'Refitting Bay 02'], [27.75, 'Duval’s shield loop'],
@@ -341,6 +351,7 @@ function openClip(key, cue = 0) {
   startingAt = scenes?.[cue]?.[0] || 0;
   player.classList.toggle('tall', !!scenes || key === 'deck');
   player.classList.toggle('chaptered', !!scenes);
+  player.classList.toggle('command-reel', key === 'carrier-command');
   player.classList.toggle('full-height', ['air-in-the-line','command-watch'].includes(key));
   $('#clip-name').textContent = name;
   $('#clip-info').textContent = info;
@@ -697,7 +708,7 @@ if (!reduceMotion.matches && !navigator.connection?.saveData && 'IntersectionObs
       burst.pause();
       return;
     }
-    if (!burst.hasAttribute('src')) burst.src = 'salvo.mp4';
+    if (!burst.hasAttribute('src')) burst.src = 'salvo-591.mp4';
     if (!burst.ended) burst.play().catch(() => {});
   });
   listen(burst, 'playing', () => burst.classList.add('playing'));

@@ -66,9 +66,6 @@ nav a[aria-current]:after,nav a:hover:after{transform:scaleX(1)}
 h1{width:min(33.5vw,57svh,562px);margin:clamp(18px,1.8vw,34px) 0 22px -2px;filter:drop-shadow(0 2px 15px #0006)}
 h1 svg{width:100%;height:auto;overflow:visible}
 .hero-main p{font-size:clamp(17px,1.35vw,22px);max-width:min(33.7vw,23em);color:#eee6db;line-height:1.48;text-shadow:1px 2px 5px #000;text-wrap:pretty;min-height:4.44em}
-.dispatch{display:grid;grid-template-columns:minmax(0,1fr)}
-.dispatch p{grid-area:1/1}
-.dispatch p[aria-hidden]{visibility:hidden}
 .actions{gap:clamp(24px,2.2vw,42px);margin-top:27px}
 .btn{min-height:56px;justify-content:center;gap:14px;padding-inline:clamp(20px,1.9vw,36px);font-size:clamp(13px,.96vw,16px);letter-spacing:.07em;line-height:1;white-space:nowrap}
 .primary{position:relative;color:white;text-shadow:0 1px 1px #790a07;background:linear-gradient(165deg,#f9462be8,#c92211ed),var(--alloy) center/300px;box-shadow:0 5px 32px #870f0c29,inset 0 1px #ffffff4a,inset 0 -1px #5c140e}
@@ -753,7 +750,7 @@ h1{width:min(31vw,50svh,550px);margin-block:clamp(22px,2vw,36px)}
 .intro p,.intro .kicker,.intro h2{text-shadow:0 2px 8px #01060b}
 .intro .kicker{color:#f9b29c}
 .monitor{max-width:365px;background:linear-gradient(125deg,#3b494dda,#0b1216f7 36%,#1e2b31d9),var(--alloy) center/440px;border-color:#939f9f;box-shadow:inset 0 0 0 1px #556165,0 23px 68px #000a}
-.feed{aspect-ratio:9/20}
+.feed{aspect-ratio:1/2}
 .feed .play-ring{transform:translateY(-135%)}
 #player.full-height{width:min(96vw,calc(42.75dvh - 75px),540px);min-width:min(280px,95vw)}
 #player.full-height video{aspect-ratio:9/20}
@@ -768,7 +765,6 @@ h1{width:min(31vw,50svh,550px);margin-block:clamp(22px,2vw,36px)}
 }
 @media(max-height:550px) and (orientation:landscape){
   #player.chaptered{width:min(490px,94vw)}
-  #player.chaptered video{max-height:calc(95dvh - 118px)}
 }
 /* Flight Operations */
 #crew{background:#070c0f}
@@ -878,15 +874,11 @@ h1{width:min(31vw,50svh,550px);margin-block:clamp(22px,2vw,36px)}
 
 /* Vesper dispatch and Shipyard Journal */
 .hero-main p{min-height:0}
-#dispatch{font-weight:700;line-height:1.25;color:var(--bone)}
-.source,.log summary span{font:12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.085em;color:#ff967e}
-.source{display:block;margin-top:5px}
+.log summary span{font:12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.085em;color:#ff967e}
 .hero-main .stakes{margin-top:12px}
 .release a{color:#ff977f;text-decoration:underline;text-underline-offset:4px;padding-block:13px;margin-block:-13px}
 .byline #station:after{content:none}
 #journal{background:radial-gradient(ellipse at 85% 20%,#19313b99,transparent 63%),#090f13}
-.dispatch-grid{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:38px 0;align-items:center}
-.dispatch-grid h3{font-size:clamp(36px,4vw,74px);max-width:15ch}
 .frames{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .frames a{display:block;position:relative}
 .frames img{width:100%;height:auto;border:1px solid #92b3be57}
@@ -917,8 +909,6 @@ h1{width:min(31vw,50svh,550px);margin-block:clamp(22px,2vw,36px)}
   .credit{text-align:center}
 }
 @media(max-width:760px){
-  .dispatch-grid,.log{display:block}
-  .dispatch-grid{margin:24px 0}
   .frames{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;max-width:none;gap:14px;padding:6px 5px 12px;margin:12px -5px 0;scrollbar-color:var(--warm) #29363d}
   .frames a{flex:0 0 min(54vw,222px);scroll-snap-align:start}
   .credit{text-align:left}
@@ -931,7 +921,6 @@ h1{width:min(31vw,50svh,550px);margin-block:clamp(22px,2vw,36px)}
   .hero{--art-h:clamp(54vw,38svh,96vw)}
   .hero-main .stakes{margin-top:9px}
   .release{font-size:10px;letter-spacing:.02em;gap:7px}
-  .source{font-size:11px}
 }
 @media(min-width:561px) and (min-aspect-ratio:1/1) and (max-height:550px){
   .hero-main{padding-bottom:78px}
@@ -943,4 +932,26 @@ h1{width:min(31vw,50svh,550px);margin-block:clamp(22px,2vw,36px)}
 #reply{scroll-margin-bottom:20px}
 @media(max-width:350px){
   .release{gap:5px;letter-spacing:0}
+}
+
+#player.command-reel video{aspect-ratio:1/2}
+@media(min-height:551px){
+  #player.command-reel video{max-height:calc(95dvh - 170px)}
+  #player.command-reel{width:min(96vw,calc(47.5dvh - 87px),450px);min-width:min(285px,95vw)}
+}
+.dispatch-grid{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:38px 0;align-items:center}
+.dispatch-grid h3{font-size:clamp(36px,4vw,74px);max-width:15ch}
+@media(max-width:760px){
+  .dispatch-grid,.log{display:block}
+  .dispatch-grid{margin:24px 0}
+}
+@media(min-width:901px){
+  #archive .gallery{grid-template-columns:repeat(12,minmax(0,1fr))}
+  #archive .gallery button{grid-column:span 3}
+  #archive .gallery button:nth-child(-n+3){grid-column:span 4}
+}
+@media(min-width:711px) and (max-width:900px){
+  #archive .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #archive .gallery button:first-child{grid-column:1/-1}
+  #archive .gallery button:first-child .thumb{aspect-ratio:3.24}
 }
