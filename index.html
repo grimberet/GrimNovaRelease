@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Grim Nova — Supercarrier Combat | Air in the Line</title>
-  <meta name="description" content="Command a rebel supercarrier. Get 48 crates of medicine through the blockade. Watch Air in the Line, explore all three ships and meet the crew on Deck 12.">
+  <title>Grim Nova — Supercarrier Combat | Squadron Operations</title>
+  <meta name="description" content="Command a rebel supercarrier. Get 48 crates of medicine through the blockade. Meet the crew and see Nemesis launch a relief flight in the Alpha 59.1 Shipyard Journal.">
   <meta name="theme-color" content="#070c10">
-  <meta property="og:title" content="Grim Nova — Air in the Line">
+  <meta property="og:title" content="Grim Nova — Squadron Operations">
   <meta property="og:description" content="Vesper needs medicine. Watch the crossing, tour the fleet and sign a repair order on Deck 12.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://grimnova.com/">
@@ -22,8 +22,8 @@
   <link rel="preload" as="font" href="SpaceGrotesk_700Bold.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="DMMono_400Regular.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="BarlowCondensed_700Bold.woff" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="site.css?v=22b">
-  <script defer src="site.js?v=22b"></script>
+  <link rel="stylesheet" href="site.css?v=591a">
+  <script defer src="site.js?v=591a"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -82,6 +82,7 @@
       <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><i></i><i></i></button>
       <nav id="navigation" aria-label="Main">
         <a href="#overview" aria-current="location">Overview</a>
+        <a href="#journal">Journal</a>
         <a href="#media">Gameplay</a>
         <a href="#mission">Mission</a>
         <a href="#crew">Crew</a>
@@ -126,7 +127,8 @@
             </g>
           </svg>
         </h1>
-        <div class="dispatch"><p id="dispatch">Command a rebel supercarrier. Run five blockade lines with a crew of pirates and 48 crates of medicine for Vesper.</p></div>
+        <div class="dispatch"><p id="dispatch">“My sister’s name is on the first crate.”<span class="source">Kade &nbsp; / &nbsp; Night shift</span></p></div>
+        <p class="stakes">The clinic at Vesper is rationing doses. Command a rebel supercarrier. Run five blockade lines with 48 crates of medicine.</p>
         <div class="actions">
           <button class="reel" data-clip="air-in-the-line" aria-haspopup="dialog" aria-label="Watch gameplay, Air in the Line, one minute">
             <span class="flash" aria-hidden="true">
@@ -138,10 +140,10 @@
           </button>
           <a class="btn primary" href="#fleet">Explore fleet<svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
-        <div class="release">In development <i></i> PC &amp; Android <i></i> v0.16.0</div>
+        <div class="release">PC &amp; Android <i></i> In development <i></i> <a href="#journal">Alpha 59.1</a></div>
       </div>
       <div class="hero-foot wrap">
-        <a href="#media" class="scroll"><svg aria-hidden="true"><use href="#arrow"/></svg>Inside build 22</a>
+        <a href="#journal" class="scroll"><svg aria-hidden="true"><use href="#arrow"/></svg>Shipyard journal</a>
         <div class="slider" role="group" aria-label="Carrier artwork">
           <div class="slide-info" aria-atomic="true" aria-live="polite">
             <span class="counter"><b>01</b> / 03</span>
@@ -154,11 +156,43 @@
         </div>
       </div>
     </section>
+    <section id="journal" class="section" aria-labelledby="journal-title">
+      <div class="wrap">
+        <div class="kicker"><i></i>Development news &nbsp; / &nbsp; December 2026</div>
+        <h2 id="journal-title">Shipyard Journal</h2>
+        <article class="dispatch-grid">
+          <div>
+            <div class="caption">Alpha 59.1 &nbsp; / &nbsp; Squadron operations</div>
+            <h3>Charlie takes the watch</h3>
+            <p>Alpha is coming home. Bravo is still out there. On the deck of Nemesis, two relief fighters are waiting for a clear rail.</p>
+            <p>Expand the hangar and you can carry a third squadron. With standard flight control, only two can fly at once. Recall Alpha and Charlie has to wait until the last aircraft lands and the deck crew clears the strip.</p>
+            <p>In this run, Charlie gets airborne while A-13 is still on the bench. Upgrade Flight Ops Control and all three groups can patrol together. They still share one strip and one repair bench.</p>
+            <a class="journal-link" href="#crew">Meet the bridge crew <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <div>
+            <div class="frames">
+              <a href="flight-0048.webp"><img loading="lazy" width="450" height="900" src="flight-0048.webp" alt="Deck crew beside a fighter in the Flight Line hangar."><span>On the apron</span></a>
+              <a href="flight-0360.webp"><img loading="lazy" width="450" height="900" src="flight-0360.webp" alt="Alpha and Bravo on patrol with Charlie waiting in Flight Line."><span>Awaiting a slot</span></a>
+              <a href="flight-0516.webp"><img loading="lazy" width="450" height="900" src="flight-0516.webp" alt="Fighters around Nemesis as Charlie joins the patrol."><span>Relief arrives</span></a>
+              <a href="flight-0576.webp"><img loading="lazy" width="450" height="900" src="flight-0576.webp" alt="A-13 under repair while both Charlie fighters patrol."><span>Back on the bench</span></a>
+            </div>
+            <p class="credit">Staged gameplay on Linux · Alpha 59.1<br>Open a frame, then tap it again for full size.</p>
+          </div>
+        </article>
+        <div class="caption log-title">Previous updates</div>
+        <div class="log">
+          <details><summary><span>Alpha 59</span>Seventh bay</summary><p>Fit a reserve cradle and walk past B-23 to meet R-07. Keep the spare fresh or send it out to split a long patrol. Its hours and wear follow it back to the yard.</p></details>
+          <details><summary><span>Alpha 58</span>Reactor budget</summary><p>Try a second shield array alongside Bravo. Engineering now shows where the power runs short before you commit to a refit.</p></details>
+          <details><summary><span>Alpha 57.1</span>Patrol formations</summary><p>Watch the bombers turn together off the flank. When one comes home early, look for the gap it leaves in the V.</p></details>
+          <details><summary><span>Alpha 57</span>Battery groups</summary><p>Fit three Longshots and a Canister gun to port. Turn the bow and watch the guns reach their stops one by one. That last barrel can still catch a missile.</p></details>
+        </div>
+      </div>
+    </section>
     <section id="media" class="section" aria-labelledby="recording">
       <img class="window" src="flight-bay.webp" alt="" loading="lazy" width="1942" height="809">
       <div class="wrap recorder">
         <div class="intro">
-          <div class="kicker"><i></i>Gameplay &nbsp; / &nbsp; Build 22 · v0.16.0</div>
+          <div class="kicker"><i></i>Archive &nbsp; / &nbsp; Build 22 · v0.16.0</div>
           <h2 id="recording">Air in the Line</h2>
           <p>Walk the bridge, fit a second squadron and take the lift to Coolant. Then watch the bow swing past the target as the railgun charges.</p>
         </div>
@@ -189,7 +223,12 @@
         <div class="brief">
           <div class="kicker"><i></i>Vesper Station &nbsp; / &nbsp; Under blockade</div>
           <h2>The Vesper Run</h2>
-          <p>Five lines stand between your hold and the clinic. Lose a gun or breach your armor and you can still deliver every crate. The repair bill will be waiting at the dock.</p>
+          <p>Your pirate crew has given the medicine its own power line. Lose a gun or breach your armor and you can still deliver every crate. The repair bill will be waiting at the dock.</p>
+          <details class="transmission">
+            <summary>Read the Cold Store dispatch</summary>
+            <p>Vesper Clinic &nbsp; / &nbsp; Third shift<br>We’re giving half doses tonight. Keep the shipment cold.</p>
+            <p>“We can lose the rail. We can’t lose this.”<br>Chief Oren Pike, Engineering</p>
+          </details>
           <div class="choices tactics" role="group" aria-label="Choose a route through the third blockade">
             <button aria-pressed="true">Hit the relay</button>
             <button aria-pressed="false">Flank the field</button>
@@ -233,16 +272,16 @@
     <section id="crew" class="section" aria-labelledby="orders-title">
       <div class="watch-art" aria-hidden="true"><img loading="lazy" src="ross.webp" alt=""></div>
       <div class="wrap">
-        <div class="kicker"><i></i>Command Watch &nbsp; / &nbsp; Build 21</div>
+        <div class="kicker"><i></i>Command bridge &nbsp; / &nbsp; Deck 01</div>
         <div class="crew-heading">
-          <h2 id="orders-title">Standing orders</h2>
-          <p>Tap a console to give an order. Walk over to talk. When Ross turns up by the hangar folding a work order, follow her lead down to the Foundry.</p>
+          <h2 id="orders-title">The bridge crew</h2>
+          <p>Tap a console to issue standing orders. Walk over to talk. Follow Ross off the bridge and you might find her by the hangar, folding a work order.</p>
           <button data-clip="command-watch" class="night" aria-haspopup="dialog">
             <span class="play-ring"><svg aria-hidden="true"><use href="#play"/></svg></span>
             <span>Watch the crew<small>v0.15.1 &nbsp; · &nbsp; 01:00</small></span>
           </button>
         </div>
-        <div class="caption pick">Choose an officer to try an order</div>
+        <div class="caption pick">Choose an officer on watch</div>
         <div class="roster" role="group" aria-label="Select an officer">
           <button data-officer="vale" aria-pressed="false"><span><b>Lt. Sera</b> Vale</span><small>Tactical</small></button>
           <button data-officer="pike" aria-pressed="false"><span><b>Chief Oren</b> Pike</span><small>Power</small></button>
@@ -251,7 +290,9 @@
         <div class="command">
           <div class="order-intro" aria-live="polite" aria-atomic="true">
             <div class="caption" id="speaker">Cmdr. Imani Ross &nbsp; / &nbsp; Flight Ops</div>
+            <p id="duty">Ross checks the hangar queue. Down in the Foundry, Moira recognizes the aircraft she cleared yesterday. It’s back with the same fault.</p>
             <blockquote id="message">“The new pilots still write their names on the canopy. Makes my job harder. How hard do you want me to push them?”</blockquote>
+            <a class="journal-link" id="connection" href="#journal">See Charlie take the watch</a>
           </div>
           <div class="order-options">
             <div class="caption" id="sys-name">Sortie tempo</div>
@@ -260,11 +301,14 @@
               <button aria-pressed="false">Give the shop more hands</button>
               <button aria-pressed="true">Keep the regular rotation</button>
             </div>
-            <p id="result" role="status">Standard rearm and maintenance times.</p>
+            <div role="status" aria-atomic="true">
+              <p id="result">Standard rearm and maintenance times.</p>
+              <p id="reply">Ross · “Regular rotation. I’ll take the next watch.”</p>
+            </div>
           </div>
         </div>
         <div class="order-note">
-          <span>Web preview · Standard equipment · Orders stay on this page.</span>
+          <span>Interactive scene · Standard equipment · Orders stay on this page.</span>
           <button id="order-film" data-clip="night-watch" data-cue="5"><svg aria-hidden="true"><use href="#play"/></svg><span>Archive · Ross’s orders</span></button>
         </div>
       </div>
@@ -411,8 +455,8 @@
       <div class="wrap two">
         <div><div class="kicker"><i></i>FAQ</div><h2>Flight notes</h2></div>
         <div class="questions">
-          <details open><summary>Can I play Grim Nova?</summary><p>The public playtest is closed. You can <a href="#media">watch Air in the Line</a> and <a href="#crew">try the crew’s standing orders</a> here in your browser.</p></details>
-          <details><summary>Which platforms are planned?</summary><p>Grim Nova is in development for PC and Android. The latest clips show the portrait layout recorded on desktop.</p></details>
+          <details open><summary>Can I play Grim Nova?</summary><p>The public playtest is closed. Read the <a href="#journal">Shipyard Journal</a>, <a href="#media">watch Air in the Line</a> and <a href="#crew">try the crew’s standing orders</a> here in your browser.</p></details>
+          <details><summary>Which platforms are planned?</summary><p>Grim Nova is in development for PC and Android. The journal shows Alpha 59.1 on Linux. Air in the Line is an earlier desktop recording from Build 22.</p></details>
           <details><summary>How far do I have to walk?</summary><p>You can launch straight from the bridge. The express lift takes you to a department or even a specific fighter. Take the long way through Deck 12’s 18 connected work areas to meet the watch. At the Memorial, blue rings mark arrivals and amber bars mark losses.</p></details>
           <details><summary>Is there a shorter crossing?</summary><p>Relief Lane has two blockade lines. The full Vesper Run has five. Use Drill to practice the helm and railgun without changing your record.</p></details>
           <details><summary>Is this a single-player game?</summary><p>Yes. Grim Nova runs offline and saves your pilot record on the device.</p></details>
@@ -427,6 +471,11 @@
     <a href="#faq">FAQ</a>
     <a href="#overview">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </div></footer>
+  <dialog id="frame-view" aria-labelledby="frame-name">
+    <div class="frame-controls"><strong id="frame-name" aria-live="polite"></strong><button aria-label="Close screenshot" autofocus>Close</button></div>
+    <a class="full-frame" aria-label="Open original size screenshot" target="_blank" rel="noopener"><img alt=""></a>
+    <div class="frame-controls"><button>Previous</button><span></span><button>Next</button></div>
+  </dialog>
   <dialog id="panorama" aria-labelledby="plate-name">
     <div class="player-head"><h2 id="plate-name">Judgement</h2><button class="square close-plate" aria-label="Close artwork" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
     <div class="plates">

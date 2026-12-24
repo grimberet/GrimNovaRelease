@@ -875,3 +875,72 @@ h1{width:min(31vw,50svh,550px);margin-block:clamp(22px,2vw,36px)}
   .module svg{width:23%;margin-top:5px}
   .module #fit{min-height:8em}
 }
+
+/* Vesper dispatch and Shipyard Journal */
+.hero-main p{min-height:0}
+#dispatch{font-weight:700;line-height:1.25;color:var(--bone)}
+.source,.log summary span{font:12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.085em;color:#ff967e}
+.source{display:block;margin-top:5px}
+.hero-main .stakes{margin-top:12px}
+.release a{color:#ff977f;text-decoration:underline;text-underline-offset:4px;padding-block:13px;margin-block:-13px}
+.byline #station:after{content:none}
+#journal{background:radial-gradient(ellipse at 85% 20%,#19313b99,transparent 63%),#090f13}
+.dispatch-grid{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:38px 0;align-items:center}
+.dispatch-grid h3{font-size:clamp(36px,4vw,74px);max-width:15ch}
+.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.frames a{display:block;position:relative}
+.frames img{width:100%;height:auto;border:1px solid #92b3be57}
+.frames a:hover img{border-color:var(--warm)}
+.frames span,.credit{font-size:14px;line-height:1.4}
+.frames span{display:block;margin-top:9px}
+.frames a:nth-child(even){margin-top:32px}
+.journal-link{display:inline-flex;align-items:center;gap:10px;color:#ff967e;font-weight:700;min-height:46px;margin-top:10px}
+.journal-link:hover{text-decoration:underline}
+.log-title{border-bottom:1px solid var(--line);padding-bottom:14px}
+.log{display:grid;grid-template-columns:1fr 1fr;gap:0 6%;align-items:start}
+.log summary{justify-content:flex-start}
+.log summary:after{margin-left:auto}
+#frame-view{width:min(94vw,490px);background:#091116}
+.frame-controls{display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:6px}
+.frame-controls button{min-height:48px;padding-inline:8px;color:#ff9983;font-weight:700}
+#frame-view img{height:min(900px,calc(94dvh - 100px));width:100%;object-fit:contain}
+#duty{margin:8px 0 18px;font-size:16px}
+#reply{margin-top:10px;color:var(--bone);border-left:2px solid var(--warm);padding-left:14px;font-size:16px}
+.night,.orders button{min-height:46px}
+@media(min-width:901px) and (max-width:1150px){
+  nav{gap:1.15vw}
+  nav a{font-size:11px;letter-spacing:.04em}
+}
+@media(max-width:1040px){
+  .frames{grid-template-columns:repeat(2,1fr);max-width:335px;margin:auto}
+  .frames a:nth-child(even){margin:0}
+  .credit{text-align:center}
+}
+@media(max-width:760px){
+  .dispatch-grid,.log{display:block}
+  .dispatch-grid{margin:24px 0}
+  .frames{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;max-width:none;gap:14px;padding:6px 5px 12px;margin:12px -5px 0;scrollbar-color:var(--warm) #29363d}
+  .frames a{flex:0 0 min(54vw,222px);scroll-snap-align:start}
+  .credit{text-align:left}
+  .log summary{font-size:17px;gap:10px;padding:18px 0}
+  .roster small{font-size:11px;letter-spacing:0}
+  .order-intro .journal-link{margin-top:0;margin-bottom:12px}
+  .frame-controls{font-size:15px}
+}
+@media(max-width:560px){
+  .hero{--art-h:clamp(54vw,38svh,96vw)}
+  .hero-main .stakes{margin-top:9px}
+  .release{font-size:10px;letter-spacing:.02em;gap:7px}
+  .source{font-size:11px}
+}
+@media(min-width:561px) and (min-aspect-ratio:1/1) and (max-height:550px){
+  .hero-main{padding-bottom:78px}
+}
+.full-frame{display:block;cursor:zoom-in}
+.transmission summary{font-size:16px;color:#ff967e;padding-block:16px}
+.transmission p{border-left:2px solid var(--warm);padding-left:14px}
+.release a{font-size:11px;padding-block:15px;margin-block:-15px}
+#reply{scroll-margin-bottom:20px}
+@media(max-width:350px){
+  .release{gap:5px;letter-spacing:0}
+}

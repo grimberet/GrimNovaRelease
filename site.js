@@ -12,7 +12,7 @@ const ships = [
   },
   {
     name: 'Nemesis', status: 'Swarm  /  Two squadrons',
-    text: 'A deep launch channel cuts through the bow. Nemesis starts with two squadrons and a flight director. Send the fighters out ahead and keep the carrier clear of the crossfire.',
+    text: 'A deep launch channel cuts through the bow. Nemesis starts with two squadrons and a flight director. Expand storage to carry Charlie as relief. Upgrade Flight Ops Control to fly all three squadrons together.',
     sound: 'wing_launch', cue: 'Hear a fighter launch'
   },
   {
@@ -450,6 +450,9 @@ bindCarousel(hero, '.prev', '.next', showCarrier);
 // Reproduce the trade-offs shown in the Night Watch officer screens locally.
 const officers = {
   ross: {
+    duty: 'Ross checks the hangar queue. Down in the Foundry, Moira recognizes the aircraft she cleared yesterday. It’s back with the same fault.',
+    connection: ['#journal', 'See Charlie take the watch'],
+    replies: ['Fast turns. Tell Moira to expect them back rough.', 'I’ll send two hands down to the Foundry.', 'Regular rotation. I’ll take the next watch.'],
     name: 'Cmdr. Imani Ross', job: 'Flight Ops', system: 'Sortie tempo',
     quote: 'The new pilots still write their names on the canopy. Makes my job harder. How hard do you want me to push them?',
     orders: [
@@ -459,6 +462,9 @@ const officers = {
     ]
   },
   vale: {
+    duty: 'Vale keeps the relay in her sights as Judgement turns. Pike has already taken a line off the gun deck for Cold Store. The clinic needs that power all the way in.',
+    connection: ['#mission', 'Check Vale’s approach to the relay'],
+    replies: ['Rail first. Give me the escort and the relay in one line.', 'Pulse first. Tell Ross to keep the flight close.', 'Standard cycle. I’ll call the turn.'],
     name: 'Lt. Sera Vale', job: 'Tactical', system: 'Capacitor draw',
     quote: 'The clinic sent back a list of names. Every one of them made it to morning. I keep it under the gun plot.',
     orders: [
@@ -468,6 +474,9 @@ const officers = {
     ]
   },
   pike: {
+    duty: 'Pike ran a cable from the gun deck to keep the medicine cold. On Deck 12, the coffee he brought Duval is still sitting beside her pump.',
+    connection: ['#workshop', 'Find Duval in Coolant'],
+    replies: ['Two kits for coils. I’ll break the seals myself.', 'I’ll put both kits by the hatch. Keep them clear of the cold line.', 'Leave the lockers shut. I’ll check on Duval.'],
     name: 'Chief Oren Pike', job: 'Power', system: 'Stores allocation',
     quote: 'Those crates need power all the way in. I can strip two kits for shield coils. Or keep more steel for the patch crews.',
     orders: [
@@ -484,7 +493,9 @@ let onDuty = 'ross';
 function giveOrder(index) {
   currentOrders[onDuty] = index;
   orders.forEach((button, i) => pressed(button, i === index));
-  $('#result').textContent = officers[onDuty].orders[index][1];
+  const member = officers[onDuty];
+  $('#result').textContent = member.orders[index][1];
+  $('#reply').textContent = member.name.split(' ').pop() + ' · “' + member.replies[index] + '”';
 }
 function showOfficer(key) {
   onDuty = key;
@@ -493,6 +504,9 @@ function showOfficer(key) {
   roster.forEach(button => pressed(button, button.dataset.officer === key));
   $('#speaker').textContent = member.name + '  /  ' + member.job;
   $('#message').textContent = '“' + member.quote + '”';
+  $('#duty').textContent = member.duty;
+  $('#connection').href = member.connection[0];
+  $('#connection').textContent = member.connection[1];
   $('#sys-name').textContent = member.system;
   $('#order-film').dataset.cue = {vale: 3, pike: 4, ross: 5}[key];
   $('#order-film span').textContent = 'Archive · ' + member.name.split(' ').pop() + '’s orders';
@@ -502,7 +516,7 @@ function showOfficer(key) {
 roster.forEach(button => listen(button, 'click', () => showOfficer(button.dataset.officer)));
 orders.forEach((button, i) => listen(button, 'click', () => {
   giveOrder(i);
-  const result = $('#result');
+  const result = $('#reply');
   if (result.getBoundingClientRect().bottom > innerHeight - 16) {
     result.scrollIntoView({block: 'nearest'});
   }
@@ -555,6 +569,33 @@ listen(sign, 'click', () => {
     repairs[0].focus({preventScroll:true});
   }
 });
+
+// Keep the original links usable even without the viewer.
+const viewer = $('#frame-view');
+const journalFrames = $$('.frames a');
+const closeFrame = $('#frame-view button');
+let frameIndex = 0;
+function displayFrame(index) {
+  frameIndex = (index + journalFrames.length) % journalFrames.length;
+  const link = journalFrames[frameIndex];
+  const image = $('#frame-view img');
+  image.alt = link.querySelector('img').alt;
+  image.src = link.href;
+  $('#frame-view .full-frame').href = link.href;
+  $('#frame-name').textContent = link.textContent;
+  $('#frame-view span').textContent = (frameIndex + 1) + ' / ' + journalFrames.length;
+}
+journalFrames.forEach((link, index) => {
+  link.setAttribute('aria-haspopup', 'dialog');
+  listen(link, 'click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    displayFrame(index);
+    viewer.showModal();
+  });
+});
+listen(closeFrame, 'click', () => viewer.close());
+bindCarousel(viewer, '.frame-controls:last-child button:first-child', '.frame-controls:last-child button:last-child', step => displayFrame(frameIndex + step));
 
 const panorama = $('#panorama');
 function displayArt() {
@@ -627,7 +668,7 @@ function paint(time) {
 function refreshEffects() {
   cancelAnimationFrame(motion);
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  if (visible && !document.hidden && !reduceMotion.matches && !player.open && !panorama.open) {
+  if (visible && !document.hidden && !reduceMotion.matches && !player.open && !panorama.open && !viewer.open) {
     motion = requestAnimationFrame(paint);
   }
 }
@@ -644,7 +685,7 @@ if (ctx && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
     refreshEffects();
   }).observe(hero);
   const dialogs = new MutationObserver(refreshEffects);
-  [panorama, player].forEach(item => dialogs.observe(item, {attributes: true, attributeFilter: ['open']}));
+  [panorama, player, viewer].forEach(item => dialogs.observe(item, {attributes: true, attributeFilter: ['open']}));
   listen(document, 'visibilitychange', refreshEffects);
   listen(reduceMotion, 'change', refreshEffects);
 }
