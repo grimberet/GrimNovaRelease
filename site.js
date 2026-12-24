@@ -24,7 +24,7 @@ const ships = [
 const angles = ['front', 'top', 'rear'];
 const perspectives = ['seen from the bow', 'seen from above', 'seen from the stern'];
 const clips = {
-  'carrier-command': ['Carrier Command', 'Linux gameplay · Alpha 59.1 · Combat + staged flight demo', [
+  'carrier-command': ['Carrier Command', 'Linux development build · Alpha 59.1 · Combat + staged flight demo', [
     [0, 'Under fire'],
     [4, 'Line up the railgun'],
     [10, 'To the flight deck'],
