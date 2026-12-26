@@ -937,3 +937,30 @@ footer .wrap{flex-wrap:wrap;column-gap:12px}
   #privacy{padding:16px}
 }
 .release>span{text-transform:none}
+
+/* Flight deck film and journal */
+.cue-list small{margin-left:auto;color:#bacdd4;font:12px var(--mono)}
+.cue-list a svg{margin-left:0}
+.build-log{margin-top:clamp(36px,5vw,72px);border-bottom:1px solid var(--line)}
+.build-log h3{font-size:clamp(30px,3vw,48px);margin-bottom:18px}
+.build-log details{border-top:1px solid var(--line)}
+.build-log summary{padding-block:19px}
+.build-log details[open] summary{color:#ff997e}
+.build-log ul{list-style:none;margin:0;padding:0 0 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 5%}
+.build-log li{border-left:2px solid #627782;padding-left:18px}
+.build-log li b{display:block;font-size:18px}
+.build-log li p{margin-top:6px;font-size:16px;color:#c2ced1}
+.build-log .old-media{grid-column:1/-1;margin-block:10px}
+.old-media .frames{max-width:640px;margin:14px 0}
+.old-media .frames a{color:var(--bone)}
+@media(max-width:760px){
+  .build-log ul{grid-template-columns:minmax(0,1fr)}
+  .build-log li{padding-left:12px}
+  .build-log summary{font-size:17px}
+  .cue-list a{gap:12px}
+  .old-media .frames{max-width:100%}
+}
+@media(max-width:380px){
+  .cue-list a{font-size:14px;gap:9px}
+  .cue-list a svg{display:none}
+}

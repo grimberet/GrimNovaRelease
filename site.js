@@ -6,9 +6,9 @@ const listen = (element, name, fn) => element.addEventListener(name, fn);
 const pressed = (element, value) => element.setAttribute('aria-pressed', String(value));
 const ships = [
   {
-    name: 'Judgement', status: 'Precision  /  Railgun',
-    text: 'A railgun runs the length of the hull. Line up a relay behind an escort and one round can take them both. Cut thrust and let the ship drift while you turn the bow for the next shot.',
-    sound: 'rail', cue: 'Hear the spinal gun'
+    name: 'Judgement', status: 'Precision  /  Bow battery',
+    text: 'Judgement rewards a clean line of fire. The stock bow gun can punch through an escort and hit the relay behind it. Cut thrust and drift past the patrol as you line up the next shot.',
+    sound: 'rail', cue: 'Hear the bow gun'
   },
   {
     name: 'Nemesis', status: 'Flight operations  /  Two squadrons',
@@ -24,15 +24,13 @@ const ships = [
 const angles = ['front', 'top', 'rear'];
 const perspectives = ['seen from the bow', 'seen from above', 'seen from the stern'];
 const clips = {
-  'carrier-command': ['Carrier Command', 'Linux development build · Alpha 59.1 · Combat + staged flight demo', [
-    [0, 'Under fire'],
-    [4, 'Line up the railgun'],
-    [10, 'To the flight deck'],
-    [13, 'Expand the hangar'],
-    [23, 'Back on the bridge'],
-    [26, 'Recall Alpha'],
-    [32, 'Launch Charlie'],
-    [38, 'Broadside']
+  'carrier-command': ['Carrier Command', [
+    [0, 'Break the line · 59.7'],
+    [6, 'Rotate the hull · 59.8'],
+    [11, 'Try a launcher · 59.8'],
+    [18, 'Enter the cradles · 60'],
+    [25, 'Walk to Flight Ops · 60'],
+    [32, 'Return to battle · 59.7']
   ]],
 };
 
@@ -122,7 +120,7 @@ const directPath = $('#approach').getAttribute('d');
 tactics.forEach((button, index) => listen(button, 'click', () => {
   tactics.forEach((choice, i) => pressed(choice, i === index));
   $('#tactic').textContent = index
-    ? 'Swing wide and leave the relay intact. The patrol can close in as you turn. Let your batteries screen the missiles.'
+    ? 'Swing wide and leave the relay intact. The patrol can close in as you turn. Keep incoming missiles inside your point-defense arcs.'
     : directText;
   $('#route-label').textContent = index ? 'Wide approach' : 'Direct approach';
   $('#approach').setAttribute('d', index ? 'M211 184 245 224 286 212 338 174' : directPath);
@@ -280,7 +278,7 @@ function recoverVideo() {
   alternate = true;
   startingAt = startingAt || video.currentTime || 0;
   videoStatus.textContent = 'Trying WebM…';
-  video.dataset.file = 'command-591.webm';
+  video.dataset.file = 'command-60.webm';
   video.src = video.dataset.file;
   playClip();
 }
@@ -349,7 +347,7 @@ function seekClip(time) {
 function openClip(key, cue = 0) {
   stopEffect();
   ambience.pause();
-  const [name, info, scenes] = clips[key];
+  const [name, scenes] = clips[key];
   cueList = scenes;
   startingAt = scenes?.[cue]?.[0] || 0;
   player.classList.toggle('tall', !!scenes || key === 'deck');
@@ -368,8 +366,8 @@ function openClip(key, cue = 0) {
     jump.selectedIndex = cue;
   }
   player.showModal();
-  video.poster = 'carrier-command.webp';
-  video.dataset.file = 'command-591.mp4';
+  video.poster = 'command-60.webp';
+  video.dataset.file = 'command-60.mp4';
   video.src = video.dataset.file;
   playClip();
 }
@@ -470,7 +468,7 @@ bindCarousel(hero, '.prev', '.next', showCarrier);
 const officers = {
   ross: {
     duty: 'Ross checks the hangar queue. Down in the Foundry, Moira recognizes the aircraft she cleared yesterday. It’s back with the same fault.',
-    connection: ['#media', 'See Charlie take the watch'],
+    connection: ['#journal', 'Visit Flight Ops'],
     replies: ['Fast turns. Tell Moira to expect them back rough.', 'I’ll send two hands down to the Foundry.', 'Regular rotation. I’ll take the next watch.'],
     name: 'Cmdr. Imani Ross', job: 'Flight Ops', system: 'Sortie tempo',
     quote: 'The new pilots still write their names on the canopy. Makes my job harder. How hard do you want me to push them?',
@@ -483,12 +481,12 @@ const officers = {
   vale: {
     duty: 'Vale keeps the relay in her sights as Judgement turns. Pike has already taken a line off the gun deck for Cold Store. The clinic needs that power all the way in.',
     connection: ['#mission', 'Check Vale’s approach to the relay'],
-    replies: ['Rail first. Give me the escort and the relay in one line.', 'Pulse first. Tell Ross to keep the flight close.', 'Standard cycle. I’ll call the turn.'],
+    replies: ['Bow first. Give me the escort and the relay in one line.', 'Pulse first. Tell Ross to keep the flight close.', 'Standard cycle. I’ll call the turn.'],
     name: 'Lt. Sera Vale', job: 'Tactical', system: 'Capacitor draw',
     quote: 'The clinic sent back a list of names. Every one of them made it to morning. I keep it under the gun plot.',
     orders: [
-      ['Charge the rail first', 'The railgun reloads sooner. Pulse takes longer to recharge.'],
-      ['Keep Pulse ready', 'Pulse comes back sooner at the cost of a slower railgun cycle.'],
+      ['Prioritize the bow gun', 'The bow gun reloads sooner. Pulse takes longer to recharge.'],
+      ['Keep Pulse ready', 'Pulse comes back sooner at the cost of a slower bow gun cycle.'],
       ['Keep the standard cycle', 'Both systems keep their usual timing.']
     ]
   },
@@ -590,24 +588,26 @@ listen(sign, 'click', () => {
 // Keep the original links usable even without the viewer.
 const viewer = $('#frame-view');
 const journalFrames = $$('.frames a');
+let activeFrames = [];
 const closeFrame = $('#frame-view button');
 let frameIndex = 0;
 function displayFrame(index) {
-  frameIndex = (index + journalFrames.length) % journalFrames.length;
-  const link = journalFrames[frameIndex];
+  frameIndex = (index + activeFrames.length) % activeFrames.length;
+  const link = activeFrames[frameIndex];
   const image = $('#frame-view img');
   image.alt = link.querySelector('img').alt;
   image.src = link.href;
   $('#frame-view .full-frame').href = link.href;
   $('#frame-name').textContent = link.textContent;
-  $('#frame-view span').textContent = (frameIndex + 1) + ' / ' + journalFrames.length;
+  $('#frame-view span').textContent = (frameIndex + 1) + ' / ' + activeFrames.length;
 }
-journalFrames.forEach((link, index) => {
+journalFrames.forEach(link => {
   link.setAttribute('aria-haspopup', 'dialog');
   listen(link, 'click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    displayFrame(index);
+    activeFrames = Array.from(link.closest('.frames').querySelectorAll('a'));
+    displayFrame(activeFrames.indexOf(link));
     viewer.showModal();
   });
 });
@@ -706,4 +706,3 @@ if (ctx && 'ResizeObserver' in window && 'IntersectionObserver' in window) {
   listen(document, 'visibilitychange', refreshEffects);
   listen(reduceMotion, 'change', refreshEffects);
 }
-
