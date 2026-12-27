@@ -24,6 +24,14 @@ const ships = [
 const angles = ['front', 'top', 'rear'];
 const perspectives = ['seen from the bow', 'seen from above', 'seen from the stern'];
 const clips = {
+  'clear-to-sail': ['Clear to Sail', [
+    [0, 'Incoming fire · 60.2'],
+    [6, 'Patch the guns · 60.2'],
+    [10, 'Recall both groups · 60.2'],
+    [15, 'Bring Alpha home · 60.2'],
+    [19, 'Use the last kit · 60.2'],
+    [24, 'Salvage & service · 60.2']
+  ]],
   'carrier-command': ['Carrier Command', [
     [0, 'Break the line · 59.7'],
     [6, 'Rotate the hull · 59.8'],
@@ -271,14 +279,14 @@ function recoverVideo() {
   player.removeAttribute('aria-busy');
   if (localMovie) URL.revokeObjectURL(localMovie);
   localMovie = null;
-  if (alternate || !video.canPlayType('video/webm; codecs="vp9, opus"')) {
+  if (alternate || !video.canPlayType('video/webm; codecs="vp9"')) {
     videoStatus.textContent = 'Try a direct link below.';
     return;
   }
   alternate = true;
   startingAt = startingAt || video.currentTime || 0;
   videoStatus.textContent = 'Trying WebM…';
-  video.dataset.file = 'command-60.webm';
+  video.dataset.file = video.dataset.alternate;
   video.src = video.dataset.file;
   playClip();
 }
@@ -352,7 +360,7 @@ function openClip(key, cue = 0) {
   startingAt = scenes?.[cue]?.[0] || 0;
   player.classList.toggle('tall', !!scenes || key === 'deck');
   player.classList.toggle('chaptered', !!scenes);
-  player.classList.toggle('command-reel', key === 'carrier-command');
+  player.classList.toggle('command-reel', !!scenes);
   alternate = false;
   $('#clip-name').textContent = name;
   videoStatus.textContent = 'Loading…';
@@ -366,8 +374,12 @@ function openClip(key, cue = 0) {
     jump.selectedIndex = cue;
   }
   player.showModal();
-  video.poster = 'command-60.webp';
-  video.dataset.file = 'command-60.mp4';
+  const base = key === 'clear-to-sail' ? 'sail-602' : 'command-60';
+  video.poster = base === 'sail-602' ? 'sail-602-warning.webp' : 'command-60.webp';
+  video.dataset.file = base + '.mp4';
+  video.dataset.alternate = base + '.webm';
+  $('.video-help a:first-of-type').href = video.dataset.file;
+  $('.video-help a:last-of-type').href = video.dataset.alternate;
   video.src = video.dataset.file;
   playClip();
 }
@@ -468,7 +480,7 @@ bindCarousel(hero, '.prev', '.next', showCarrier);
 const officers = {
   ross: {
     duty: 'Ross checks the hangar queue. Down in the Foundry, Moira recognizes the aircraft she cleared yesterday. It’s back with the same fault.',
-    connection: ['#journal', 'Visit Flight Ops'],
+    connection: ['#journal', 'Read the flight report'],
     replies: ['Fast turns. Tell Moira to expect them back rough.', 'I’ll send two hands down to the Foundry.', 'Regular rotation. I’ll take the next watch.'],
     name: 'Cmdr. Imani Ross', job: 'Flight Ops', system: 'Sortie tempo',
     quote: 'The new pilots still write their names on the canopy. Makes my job harder. How hard do you want me to push them?',

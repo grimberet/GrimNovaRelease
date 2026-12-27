@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Grim Nova — Supercarrier Combat &amp; Customization</title>
-  <meta name="description" content="Command a rebel supercarrier. Fit missile racks and point defense, balance reactor power and launch fighter squadrons. In development for iOS and Android only.">
+  <meta name="description" content="Command a rebel supercarrier. Fit missile racks and point defense, recall squadrons under fire and salvage weapons for your next run. In development for iOS and Android only.">
   <meta name="theme-color" content="#070c10">
   <meta property="og:title" content="Grim Nova — Supercarrier Combat">
-  <meta property="og:description" content="Command a rebel supercarrier. Fit missile racks and point defense, balance reactor power and launch fighter squadrons. In development for iOS and Android only.">
+  <meta property="og:description" content="Command a rebel supercarrier. Fit missile racks and point defense, recall squadrons under fire and salvage weapons for your next run. In development for iOS and Android only.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://grimnova.com/">
   <meta property="og:image" content="https://grimnova.com/vesper-run.jpg?v=4">
@@ -22,8 +22,16 @@
   <link rel="preload" as="font" href="SpaceGrotesk_700Bold.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="DMMono_400Regular.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="BarlowCondensed_700Bold.woff" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="site.css?v=600">
-  <script defer src="site.js?v=600"></script>
+  <link rel="stylesheet" href="site.css?v=602">
+  <noscript><style>
+    .menu,.utilities,.slide-buttons,.spin,.sample,.spin-hint{display:none}
+    .nav-fallback{display:none}
+    @media(max-width:900px){
+      .nav-fallback{display:flex;margin-left:auto;align-items:center;min-height:44px}
+      #navigation:target{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+    }
+  </style></noscript>
+  <script defer src="site.js?v=602"></script>
   <script defer src="audience.js?v=1"></script>
 </head>
 <body>
@@ -81,6 +89,7 @@
         <svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#brand"/></svg>
       </a>
       <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><i></i><i></i></button>
+      <noscript><a class="nav-fallback" href="#navigation">Menu</a></noscript>
       <nav id="navigation" aria-label="Main">
         <a href="#overview" aria-current="location">Overview</a>
         <a href="#media">Gameplay</a>
@@ -129,16 +138,16 @@
         </h1>
         <p class="stakes">Command a rebel supercarrier. Fit missile racks and point defense, scramble your fighters and steer through crossfire to break the blockade.</p>
         <div class="actions">
-          <a href="command-60.mp4" class="reel" data-clip="carrier-command" aria-haspopup="dialog" aria-label="Watch gameplay from Builds 59.7 to 60, 38 seconds">
+          <a href="sail-602.mp4" class="reel" data-clip="clear-to-sail" aria-haspopup="dialog" aria-label="Watch gameplay from Build 60.2, 32 seconds">
             <span class="flash" aria-hidden="true">
-              <img src="command-60.webp" alt="" width="390" height="844">
+              <img src="sail-602-warning.webp" alt="" width="390" height="844">
               <svg><use href="#play"/></svg>
             </span>
-            <span>Watch gameplay<small>00:38</small></span>
+            <span>Watch gameplay<small>00:32</small></span>
           </a>
           <a class="btn primary" href="#fleet">Explore fleet<svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
-        <div class="release"><span>iOS &amp; Android</span> <i></i> In development <i></i> <a id="release-link" href="#journal">Alpha 60</a></div>
+        <div class="release"><span>iOS &amp; Android</span> <i></i> In development <i></i> <a id="release-link" href="#journal">Alpha 60.2</a></div>
       </div>
       <div class="hero-foot wrap">
         <a href="#media" class="scroll"><svg aria-hidden="true"><use href="#arrow"/></svg>Combat footage</a>
@@ -162,26 +171,26 @@
       <img class="window" src="flight-bay.webp" alt="" loading="lazy" width="1942" height="809">
       <div class="wrap recorder">
         <div class="intro">
-          <div class="kicker"><i></i>Gameplay &nbsp; / &nbsp; Builds 59.7–60</div>
-          <h2 id="recording">Carrier Command</h2>
-          <p>Take Nemesis through the Vesper blockade, preview a four-tube launcher on the port side and walk the new flight deck compartments.</p>
+          <div class="kicker"><i></i>Gameplay &nbsp; / &nbsp; Build 60.2</div>
+          <h2 id="recording">Clear to Sail</h2>
+          <p>Recall both squadrons under fire, spend the last repair kit on engines and make room for a salvaged Vale 4. Watch the landing in slow motion.</p>
         </div>
-        <a href="command-60.mp4" class="monitor" data-clip="carrier-command" aria-haspopup="dialog" aria-label="Play Carrier Command, 38 seconds">
+        <a href="sail-602.mp4" class="monitor" data-clip="clear-to-sail" aria-haspopup="dialog" aria-label="Play Clear to Sail, 32 seconds">
           <span class="feed">
-            <img src="command-60.webp" alt="Nemesis approaches a blockade relay under fire above a planet." width="390" height="844" loading="lazy">
+            <img src="sail-602-warning.webp" alt="Nemesis steers between incoming rounds above a planet on the Vesper Run." width="390" height="844" loading="lazy">
             <span class="play-ring"><svg aria-hidden="true"><use href="#play"/></svg></span>
           </span>
-          <span class="monitor-foot"><span>Staged gameplay</span><span>00:38</span></span>
+          <span class="monitor-foot"><span>Staged · Silent</span><span>00:32</span></span>
         </a>
         <div class="cues">
           <div class="caption">Jump to a scene &nbsp; / &nbsp; Build</div>
-          <div class="cue-list" role="group" aria-label="Carrier Command chapters">
-            <a href="command-60.mp4#t=0" data-clip="carrier-command" data-cue="0"><span>00:00</span>Break the line<small>59.7</small><svg aria-hidden="true"><use href="#play"/></svg></a>
-            <a href="command-60.mp4#t=6" data-clip="carrier-command" data-cue="1"><span>00:06</span>Rotate the hull<small>59.8</small><svg aria-hidden="true"><use href="#play"/></svg></a>
-            <a href="command-60.mp4#t=11" data-clip="carrier-command" data-cue="2"><span>00:11</span>Try a launcher<small>59.8</small><svg aria-hidden="true"><use href="#play"/></svg></a>
-            <a href="command-60.mp4#t=18" data-clip="carrier-command" data-cue="3"><span>00:18</span>Enter the cradles<small>60</small><svg aria-hidden="true"><use href="#play"/></svg></a>
-            <a href="command-60.mp4#t=25" data-clip="carrier-command" data-cue="4"><span>00:25</span>Walk to Flight Ops<small>60</small><svg aria-hidden="true"><use href="#play"/></svg></a>
-            <a href="command-60.mp4#t=32" data-clip="carrier-command" data-cue="5"><span>00:32</span>Return to battle<small>59.7</small><svg aria-hidden="true"><use href="#play"/></svg></a>
+          <div class="cue-list" role="group" aria-label="Clear to Sail chapters">
+            <a href="sail-602.mp4#t=0" data-clip="clear-to-sail" data-cue="0"><span>00:00</span>Incoming fire<small>60.2</small><svg aria-hidden="true"><use href="#play"/></svg></a>
+            <a href="sail-602.mp4#t=6" data-clip="clear-to-sail" data-cue="1"><span>00:06</span>Patch the guns<small>60.2</small><svg aria-hidden="true"><use href="#play"/></svg></a>
+            <a href="sail-602.mp4#t=10" data-clip="clear-to-sail" data-cue="2"><span>00:10</span>Recall both groups<small>60.2</small><svg aria-hidden="true"><use href="#play"/></svg></a>
+            <a href="sail-602.mp4#t=15" data-clip="clear-to-sail" data-cue="3"><span>00:15</span>Bring Alpha home<small>60.2</small><svg aria-hidden="true"><use href="#play"/></svg></a>
+            <a href="sail-602.mp4#t=19" data-clip="clear-to-sail" data-cue="4"><span>00:19</span>Use the last kit<small>60.2</small><svg aria-hidden="true"><use href="#play"/></svg></a>
+            <a href="sail-602.mp4#t=24" data-clip="clear-to-sail" data-cue="5"><span>00:24</span>Salvage &amp; service<small>60.2</small><svg aria-hidden="true"><use href="#play"/></svg></a>
           </div>
         </div>
       </div>
@@ -196,25 +205,48 @@
         <h2 id="journal-title">Shipyard Journal</h2>
         <article class="dispatch-grid">
           <div>
-            <div class="caption">Build 60 &nbsp; / &nbsp; Behind the pressure doors</div>
+            <div class="caption">Build 60.2 · <time datetime="2026-12-26">December 26, 2026</time></div>
+            <h3>The last repair kit</h3>
+            <p>On Deck 12, send a crew from Air Wing to Triage. Meet the courier and Anik offers a choice. Take two repair kits or put those extra hands on shields.</p>
+            <p>On this run we took the shields. We went straight from Nav Plot to the Vesper blockade. By the last approach, Nemesis had one kit left and a hit to the engines.</p>
+            <p>We used it. At Vesper, we squeezed a Vale 4 and 24 rounds into the hold. You can reopen that decision before you dock. Check what you’ll leave behind before you sign.</p>
+            <a class="journal-link" href="sail-602.mp4#t=19" data-clip="clear-to-sail" data-cue="4">Watch the last repair <svg aria-hidden="true"><use href="#play"/></svg></a>
+          </div>
+          <div>
+            <div class="frames">
+              <a href="sail-602-handoff.webp"><img loading="lazy" width="390" height="844" src="sail-602-handoff.webp" alt="Anik offers two repairs or 16 extra shield points outside Triage."><span>Deck 12</span></a>
+              <a href="sail-602-vesper.webp"><img loading="lazy" width="390" height="844" src="sail-602-vesper.webp" alt="Vesper selected on the bridge chart with the full run and shorter Relief Lane available."><span>Nav Plot</span></a>
+              <a href="sail-602-landing.webp"><img loading="lazy" width="390" height="844" src="sail-602-landing.webp" alt="A fighter approaches Nemesis under fire with the relay ahead."><span>Final approach</span></a>
+              <a href="sail-602-selected.webp"><img loading="lazy" width="390" height="844" src="sail-602-selected.webp" alt="A Vale 4 and 24 rounds selected alongside recovered materials in a full hold."><span>Salvage</span></a>
+            </div>
+            <p class="credit">Build 60.2 · Staged gameplay. Open a screenshot for the full view.</p>
+          </div>
+        </article>
+        <div class="build-log">
+          <h3>Earlier builds</h3>
+<details><summary>60–60.1 · Flight deck and squadron orders</summary>
+<ul><li class="old-media"><b>Build 60.1 · The flight line · <time datetime="2026-12-26">December 26, 2026</time></b>
+<p>Bravo can stay in the fight while Alpha comes home. Pause, open Flight Line and order Charlie out. Recall Alpha. With both channels busy, Charlie waits for the last returning fighter to land and the rail to clear. Follow a damaged fighter into the shop by its tail number, or move it to the front of the queue with Repair Next.</p></li></ul>
+        <article class="dispatch-grid">
+          <div>
+            <div class="caption">Build 60 · December 26, 2026 &nbsp; / &nbsp; Behind the pressure doors</div>
             <h3>Room for Charlie</h3>
             <p>Walk past fighter A-13 on Deck 07. The hatch that used to stop you now opens onto a pair of aircraft lifts when you fit Charlie’s cradles. Check the wear on each fighter before you send it out.</p>
-            <p>Carrying a third squadron is one decision. Flying all three at once takes another. Behind B-21, a new Flight Ops station gives the watch a third launch channel. Everyone still shares one launch rail and one repair bench.</p>
+            <p>Carrying a third squadron is one decision. Flying all three at once takes another. Behind B-21, a new Flight Ops station gives the watch a third launch channel. In Build 60, everyone shared one launch rail and one repair bench.</p>
             <p>Already paid for either refit? Your crew has the room ready. Walk in or take the express lift.</p>
-            <a class="journal-link" href="command-60.mp4#t=18" data-clip="carrier-command" data-cue="3">Walk the flight deck <svg aria-hidden="true"><use href="#play"/></svg></a>
+            <a class="journal-link" href="command-60.mp4" data-clip="carrier-command" data-cue="0">Builds 59.7–60 · Archived reel <svg aria-hidden="true"><use href="#play"/></svg></a>
           </div>
           <div>
             <div class="frames">
               <a href="d07-door.webp"><img loading="lazy" width="390" height="844" src="d07-door.webp" alt="A sealed hatch beside the A-13 fighter on the flight line."><span>A-13 hatch</span></a>
-              <a href="d07-cradles.webp"><img loading="lazy" width="390" height="844" src="d07-cradles.webp" alt="Two fighters parked on the new lifts behind the pressure door."><span>Charlie bay</span></a>
+              <a href="d07-cradles.webp"><img loading="lazy" width="390" height="844" src="d07-cradles.webp" alt="Fighter C-31 ready on its lift, with C-32 marked for the shop."><span>Charlie bay</span></a>
               <a href="d07-tails.webp"><img loading="lazy" width="390" height="844" src="d07-tails.webp" alt="The reserve pair’s service log shows C-31 ready and C-32 grounded."><span>Tail records</span></a>
               <a href="d07-ops.webp"><img loading="lazy" width="390" height="844" src="d07-ops.webp" alt="The illuminated operations plot and crew stations behind B-21."><span>Flight Ops</span></a>
             </div>
             <p class="credit">Build 60 · Staged gameplay from the development build.<br>Open a screenshot for the full view.</p>
           </div>
         </article>
-        <div class="build-log">
-          <h3>Earlier builds</h3>
+</details>
 <details><summary>59.3–59.8  ·  Rebuilding the Shipyard</summary><ul>
 <li><b>Build 59.8 · Shipyard refit</b><p>Pick a launcher from Stores and the yard shows every socket it fits. On a crowded hull you can choose between adjacent mounts. Hold Compare to see the empty socket under the weapon, then check the full bill before you commit.</p></li>
 <li><b>Build 59.7 · The cost of command</b><p>Convert Bravo’s bay and you can walk through the same hatch to see shield machinery where the fighters used to sit. When Morrow calls for cover, the response tells you who can fly. The ward keeps the names after docking.</p></li>
@@ -228,7 +260,7 @@
 <li><b>Build 59.1 · Squadron operations</b><p>Charlie joined the roster as a relief squadron. Recall Alpha to free a channel or expand Flight Ops to keep three groups in the air.</p></li>
 <li><b>Build 59 · Hangar expansion</b><p>The flight line extended beyond B-23. A reserve bay gave aircraft R-07 a place aboard and its own service record.</p></li><li class="old-media"><b>Build 59.2 · Archived screenshots</b><div class="frames">
               <a href="arsenal-0096.webp"><img loading="lazy" width="450" height="900" src="arsenal-0096.webp" alt="Vale point defense selected on the port side of the carrier."><span>Point defense</span></a>
-              <a href="arsenal-0156.webp"><img loading="lazy" width="450" height="900" src="arsenal-0156.webp" alt="A Vale 4 rack in the port fitting plan."><span>Missile rack</span></a>
+              <a href="arsenal-0156.webp"><img loading="lazy" width="450" height="900" src="arsenal-0156.webp" alt="Previewing a Vale point-defense gun for vacant port mount P07."><span>Port fitting</span></a>
               <a href="arsenal-0408.webp"><img loading="lazy" width="450" height="900" src="arsenal-0408.webp" alt="Nemesis intercepting fire on the port side."><span>Interception</span></a>
               <a href="arsenal-0960.webp"><img loading="lazy" width="450" height="900" src="arsenal-0960.webp" alt="Vale 4 selected on the starboard side in the arsenal."><span>Starboard refit</span></a>
             </div>
@@ -344,7 +376,7 @@
         <div>
           <div class="kicker"><i></i>Engineering &nbsp; / &nbsp; Bay 02</div>
           <h3>Choose a service bay</h3>
-          <a class="journal-link" href="command-60.mp4#t=6" data-clip="carrier-command" data-cue="1">Preview a refit <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="journal-link" href="command-60.mp4#t=6" data-clip="carrier-command" data-cue="1">Archived refit · Build 59.8 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <div>
           <div class="choices bay-options" role="group" aria-label="Compare Bay 02 modules">
@@ -362,7 +394,7 @@
               <g class="gantry"><path d="M20 63V17h88v46m-80 0V26h72v37M12 63h104M42 63V50h44v13M38 17l9 9 9-9 9 9 9-9 9 9"/>
                 <path d="M64 26v10q8 8-2 9l-4-4M53 29h22" stroke="#fe765c" stroke-width="3"/></g>
             </svg>
-            <p id="fit" role="status">Embark Bravo alongside Alpha. Two groups can fly together, but they share the same launch rail and repair bench.</p>
+            <p id="fit" role="status">Embark Bravo alongside Alpha. Both groups use one launch rail. Bravo adds a second repair position that either group can use.</p>
           </div>
         </div>
       </div>
@@ -422,10 +454,10 @@
     <section id="crew" class="section" aria-labelledby="orders-title">
       <div class="watch-art" aria-hidden="true"><img loading="lazy" src="ross.webp" alt=""></div>
       <div class="wrap">
-        <div class="kicker"><i></i>Command bridge &nbsp; / &nbsp; Deck 01</div>
+        <div class="kicker"><i></i>Command bridge &nbsp; / &nbsp; Standing orders</div>
         <div class="crew-heading">
           <h2 id="orders-title">The bridge crew</h2>
-          <p>Tap a console to issue standing orders. Walk over to talk. Follow Ross off the bridge and you might find her by the hangar, folding a work order.</p>
+          <p>Tap a console to issue standing orders. Drag on clear floor to walk the decks and hold Survey for a wider view. Look for Ross by the hangar on Deck 01.</p>
         </div>
         <div class="caption pick">Choose an officer on watch</div>
         <div class="roster" role="group" aria-label="Select an officer">
@@ -438,7 +470,7 @@
             <div class="caption" id="speaker">Cmdr. Imani Ross &nbsp; / &nbsp; Flight Ops</div>
             <p id="duty">Ross checks the hangar queue. Down in the Foundry, Moira recognizes the aircraft she cleared yesterday. It’s back with the same fault.</p>
             <blockquote id="message">“The new pilots still write their names on the canopy. Makes my job harder. How hard do you want me to push them?”</blockquote>
-            <a class="journal-link" id="connection" href="#journal">Visit Flight Ops</a>
+            <a class="journal-link" id="connection" href="#journal">Read the flight report</a>
           </div>
           <div class="order-options">
             <div class="caption" id="sys-name">Sortie tempo</div>
@@ -485,8 +517,9 @@
         <div class="questions">
           <details open><summary>Can I play Grim Nova?</summary><p>The public playtest is closed. Read the <a href="#journal">Shipyard Journal</a>, <a href="#media">watch combat footage</a> and <a href="#crew">try the crew’s standing orders</a> here in your browser.</p></details>
           <details><summary>Which platforms are planned?</summary><p>Grim Nova is in development exclusively for iOS and Android.</p></details>
-          <details><summary>Can I change my loadout?</summary><p>At either port, select a mount in the Shipyard and hold Compare to see how a new weapon changes your coverage. Anything you buy at Market stays in Stores if you cancel the refit.</p></details>
-          <details><summary>Is there a shorter crossing?</summary><p>Relief Lane has two blockade lines. The full Vesper Run has five. Kiln Cut takes you through three fields with a hold full of pump seals.</p></details>
+          <details><summary>Can I change my loadout?</summary><p>At either port, select a mount in the Shipyard, preview a weapon and hold Compare to see the original fit. Open Coverage to inspect firing arcs. Anything you buy at Market stays in Stores if you cancel the refit.</p></details>
+          <details><summary>How do I steer and fire?</summary><p>Drag from your ship to steer. With your other thumb, tap a gun to fire straight or hold and drag to aim, then release. Slide sideways for Bow or Stern and up or down for a broadside.</p></details>
+          <details><summary>Is there a shorter crossing?</summary><p>Choose a lane in Nav Plot or Select Route to go straight into the approach. Relief Lane has two blockade lines. The full Vesper Run has five. Kiln Cut takes you through three fields with a hold full of pump seals.</p></details>
           <details><summary>Is this a single-player game?</summary><p>Yes. Grim Nova runs offline and saves your pilot record on the device.</p></details>
           <details><summary>What carries over between runs?</summary><p>Your weapons, upgrades and aircraft service records stay with your carrier. A damaged fighter can still be waiting at the bench when you need it for the next run.</p></details>
           <details><summary>Can I pilot all three carriers?</summary><p>Yes. Finish a delivery to earn your first command. Each carrier has its own pilot, equipment and hold. You can inspect all three in the <a href="#fleet">fleet viewer</a>.</p></details>
@@ -527,15 +560,15 @@
     </div>
   </dialog>
   <dialog id="player" class="portrait" aria-labelledby="clip-name">
-    <div class="player-head"><h2 id="clip-name">Carrier Command</h2><button class="square" aria-label="Close video" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div class="player-head"><h2 id="clip-name">Clear to Sail</h2><button class="square" aria-label="Close video" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
     <video playsinline controls preload="none" aria-labelledby="clip-name" aria-describedby="clip-info"></video>
     <div class="scrub" hidden>
       <label for="jump">Scene</label><select id="jump" aria-label="Jump to a scene &nbsp; / &nbsp; Build"></select>
     </div>
     <div class="video-help">
       <span id="clip-info" role="status"></span>
-      <a href="command-60.mp4" target="_blank" rel="noopener">Open MP4</a>
-      <a href="command-60.webm" target="_blank" rel="noopener">Open WebM</a>
+      <a href="sail-602.mp4" target="_blank" rel="noopener">Open MP4</a>
+      <a href="sail-602.webm" target="_blank" rel="noopener">Open WebM</a>
     </div>
   </dialog>
   <audio id="ambience" src="bridge.mp3" preload="none" loop></audio>
