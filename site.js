@@ -24,6 +24,14 @@ const ships = [
 const angles = ['front', 'top', 'rear'];
 const perspectives = ['seen from the bow', 'seen from above', 'seen from the stern'];
 const clips = {
+  'second-sortie': ['Second Sortie', [
+    [0, 'Recover the Vale 4 · 61.1'],
+    [3, 'Find it in Inventory · 61.1'],
+    [9, 'Try Port 7 · 61.1'],
+    [18, 'Choose a route · 61.1'],
+    [24, 'Run the blockade · 61.1'],
+    [30, 'Inspect P07 · 61.1']
+  ], 'sortie-611', 'sortie-611-fire.webp'],
   'clear-to-sail': ['Clear to Sail', [
     [0, 'Incoming fire · 60.2'],
     [6, 'Patch the guns · 60.2'],
@@ -31,7 +39,7 @@ const clips = {
     [15, 'Bring Alpha home · 60.2'],
     [19, 'Use the last kit · 60.2'],
     [24, 'Salvage & service · 60.2']
-  ]],
+  ], 'sail-602', 'sail-602-warning.webp'],
   'carrier-command': ['Carrier Command', [
     [0, 'Break the line · 59.7'],
     [6, 'Rotate the hull · 59.8'],
@@ -39,7 +47,7 @@ const clips = {
     [18, 'Enter the cradles · 60'],
     [25, 'Walk to Flight Ops · 60'],
     [32, 'Return to battle · 59.7']
-  ]],
+  ], 'command-60', 'command-60.webp'],
 };
 
 const bar = $('.topbar');
@@ -355,7 +363,7 @@ function seekClip(time) {
 function openClip(key, cue = 0) {
   stopEffect();
   ambience.pause();
-  const [name, scenes] = clips[key];
+  const [name, scenes, base, poster] = clips[key];
   cueList = scenes;
   startingAt = scenes?.[cue]?.[0] || 0;
   player.classList.toggle('tall', !!scenes || key === 'deck');
@@ -374,8 +382,7 @@ function openClip(key, cue = 0) {
     jump.selectedIndex = cue;
   }
   player.showModal();
-  const base = key === 'clear-to-sail' ? 'sail-602' : 'command-60';
-  video.poster = base === 'sail-602' ? 'sail-602-warning.webp' : 'command-60.webp';
+  video.poster = poster;
   video.dataset.file = base + '.mp4';
   video.dataset.alternate = base + '.webm';
   $('.video-help a:first-of-type').href = video.dataset.file;
@@ -480,7 +487,7 @@ bindCarousel(hero, '.prev', '.next', showCarrier);
 const officers = {
   ross: {
     duty: 'Ross checks the hangar queue. Down in the Foundry, Moira recognizes the aircraft she cleared yesterday. It’s back with the same fault.',
-    connection: ['#journal', 'Read the flight report'],
+    connection: ['#journal', 'Read the Shipyard Journal'],
     replies: ['Fast turns. Tell Moira to expect them back rough.', 'I’ll send two hands down to the Foundry.', 'Regular rotation. I’ll take the next watch.'],
     name: 'Cmdr. Imani Ross', job: 'Flight Ops', system: 'Sortie tempo',
     quote: 'The new pilots still write their names on the canopy. Makes my job harder. How hard do you want me to push them?',
@@ -556,8 +563,8 @@ $$('.byline, .actions a[href="#fleet"]').forEach(link => listen(link, 'click', (
 const fitChoices = $$('.bay-options button');
 const fitText = [
   $('#fit').textContent,
-  'Absorb a heavier opening salvo. The shield bank occupies the bay Bravo would use.',
-  'Carry two extra repair kits, shorten the wait between repairs and get fighters off the bench sooner.'
+  'Spend three power units for 24 extra shield points. The bank takes the bay Bravo would use.',
+  'Use two power units for a workshop. Carry ten repair kits on standard orders and get fighters out of the shop sooner.'
 ];
 fitChoices.forEach((button, index) => listen(button, 'click', () => {
   fitChoices.forEach((choice, i) => pressed(choice, i === index));
