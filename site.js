@@ -24,6 +24,14 @@ const ships = [
 const angles = ['front', 'top', 'rear'];
 const perspectives = ['seen from the bow', 'seen from above', 'seen from the stern'];
 const clips = {
+  'orders-confirmed': ['Orders Confirmed', [
+    [0, 'Check the Vale 4 · 61.2'],
+    [2, 'Compare and fit · 61.2'],
+    [12, 'Enter the blockade · 61.2'],
+    [16, 'Inspect Port 7 · 61.2'],
+    [22, 'Review salvage · 61.2'],
+    [28, 'Change the load · 61.2']
+  ], 'orders-612', 'orders-612-wreck.webp'],
   'second-sortie': ['Second Sortie', [
     [0, 'Recover the Vale 4 · 61.1'],
     [3, 'Find it in Inventory · 61.1'],
