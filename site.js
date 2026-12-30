@@ -24,6 +24,14 @@ const ships = [
 const angles = ['front', 'top', 'rear'];
 const perspectives = ['seen from the bow', 'seen from above', 'seen from the stern'];
 const clips = {
+  'clear-orders': ['Clear Orders', [
+    [0, 'Spot the wreck · 61.3'],
+    [4, 'Check Port 7 · 61.3'],
+    [7, 'Resume flight · 61.3'],
+    [9, 'Weigh the salvage · 61.3'],
+    [15, 'Take less alloy · 61.3'],
+    [21, 'Price an upgrade · 61.3']
+  ], 'clear-613', 'clear-613-fire.webp'],
   'orders-confirmed': ['Orders Confirmed', [
     [0, 'Check the Vale 4 · 61.2'],
     [2, 'Compare and fit · 61.2'],
